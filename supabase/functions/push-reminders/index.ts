@@ -36,6 +36,15 @@ Deno.serve(async(req)=>{
   webpush.setVapidDetails("mailto:app@trainandride.si",VAPID_PUBLIC,cfg.vapid_private);
   const {data:subs,error}=await sb.from("push_subs").select("*");
   if(error)return Response.json({error:error.message},{status:500});
+  if(opt.test_email){
+    const {data:pr}=await sb.from("profiles").select("user_id").eq("email",opt.test_email).maybeSingle();
+    const res=[];
+    for(const s of subs.filter(x=>pr&&x.user_id===pr.user_id)){
+      try{await webpush.sendNotification({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}},JSON.stringify({title:"Level up ❄️",body:"Hej, Teja! 💚 Minila sta 2 dneva brez izvedbe tvojega cilja. Tudi minimalna različica šteje. Odpri Level up ❄️",url:"/app/"}),{TTL:3600});res.push({ok:true})}
+      catch(e){res.push({ok:false,status:e.statusCode||null,msg:String(e.body||e.message).slice(0,120)})}
+    }
+    return Response.json({test:true,results:res});
+  }
   const out=[];
   for(const s of subs){
     const {data:st}=await sb.from("app_state").select("data").eq("user_id",s.user_id).maybeSingle();
