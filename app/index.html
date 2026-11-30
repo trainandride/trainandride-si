@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Level up ❄️">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.80.0/dist/umd/supabase.min.js"></script>
 <script>try{var _t=localStorage.getItem("tr-theme");if(_t!=="light")document.documentElement.setAttribute("data-theme","dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -2687,7 +2687,7 @@ function confirmPop(label,title,text,okLabel,onOk,danger){
   const ok=h('button',{class:danger?'btn danger':'btn',type:'button',onclick:()=>{ov.remove();onOk()}},okLabel);
   card.insertBefore(ok,close);close.textContent='Prekliči';
 }
-const APP_VER='24. 11. 2026';
+const APP_VER='30. 11. 2026';
 function exportData(){
   try{
     const blob=new Blob([JSON.stringify({izvoz:new Date().toISOString(),aplikacija:'Train & Ride',podatki:ST},null,2)],{type:'application/json'});
@@ -2714,6 +2714,16 @@ function openSettings(){
       drawRem();
     };
   }
+  const ntBtn=h('button',{class:'btn sm alt',type:'button',disabled:true},'…');
+  let ntSt=null;
+  const drawNt=()=>{ntBtn.disabled=ntSt===null;ntBtn.textContent={on:'Vklopljeno',off:'Izklopljeno',denied:'Blokirano',unsupported:'Ni na voljo'}[ntSt]||'…';ntBtn.className='btn sm '+(ntSt==='on'?'':'alt');ntBtn.setAttribute('aria-pressed',ntSt==='on'?'true':'false')};
+  ntBtn.onclick=async()=>{
+    if(ntSt==='on'){await ntDisable();ntSt='off';toast('Obvestila so izklopljena.')}
+    else if(ntSt==='denied'){toast('Obvestila so blokirana. Dovoli jih v nastavitvah telefona.');return}
+    else{ntBtn.disabled=true;ntSt=await ntEnable();toast(ntSt==='on'?'Obvestila so vklopljena.':'Obvestila niso vklopljena.')}
+    drawNt();
+  };
+  ntStatus().then(s=>{ntSt=s;drawNt()});
   const close=()=>ov.remove();
   const ov=h('div',{class:'rp-ov set-ov',role:'dialog','aria-label':'Profil in nastavitve',onclick:e=>{if(e.target===ov)close()}},
     h('div',{class:'rp-in'},h('h2',{text:'Profil'}),who?h('p',{class:'small muted',style:'margin:0',text:who}):null,
@@ -2721,6 +2731,7 @@ function openSettings(){
       h('div',{class:'set-sec',text:'Videz'}),themeSeg,
       h('div',{class:'set-sec',text:'Aplikacija'}),
       sb&&sbUser?h('div',{class:'set-row'},h('span',{},h('b',{text:'E-poštni opomniki'}),h('small',{text:'Ponedeljek zjutraj in petek ob 16:00, če še nimaš vnosa'})),remBtn):null,
+      sb&&sbUser&&ntOk()?h('div',{class:'set-row'},h('span',{},h('b',{text:'Obvestila na telefonu'}),h('small',{text:'Opomnik, če 2 dni ni vnosa'})),ntBtn):(sb&&sbUser?h('div',{class:'set-row'},h('span',{},h('b',{text:'Obvestila na telefonu'}),h('small',{text:'Na iPhonu najprej dodaj ikono na začetni zaslon (Bližnjica spodaj), nato jih vklopi.'}))):null),
       row('Pravila in navodila','Pravila skupine in kako uporabljam aplikacijo',()=>{close();showRules()}),
       row('Bližnjica na začetni zaslon','Ikona odpre aplikacijo z enim tapom',showShortcut),
       row('Zasebnost','Kje so tvoji podatki in kdo jih vidi',()=>showInfo('Zasebnost','Tvoji podatki',h('p',{text:sb?'Podatki se shranjujejo v zaščiteni bazi v EU, vezani na tvoj email, da jih odpreš tudi na drugem telefonu. Teja vidi samo tvoj cilj in tedenske check-ine, dnevnih opomb ne bere.':'Podatki ostanejo samo v tvojem brskalniku. Teja in skupina vidita samo to, kar sama pošlješ v check-inu.'}))),
@@ -2732,8 +2743,58 @@ function openSettings(){
       h('button',{class:'btn alt',type:'button',onclick:close},'Zapri')));
   document.body.append(ov);histOverlay(ov,false);swipeClose(ov,ov.firstChild,close);drawTheme();drawRem();
 }
+/* ---------- Obvestila na telefonu (web push) ---------- */
+const NT_OFF='tr-push-off',NT_ASKED='tr-push-asked';
+const ntOk=()=>('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+const ntGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const ntSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function ntReg(){
+  if(!('serviceWorker' in navigator))return null;
+  try{await navigator.serviceWorker.register('sw.js',{scope:'./'});return await navigator.serviceWorker.ready}catch(e){return null}
+}
+async function ntSubscribe(){
+  const reg=await ntReg();if(!reg||!CFG.vapidKey)throw new Error('sw');
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CFG.vapidKey)});
+  const j=sub.toJSON();
+  const r=await sb.from('push_subs').upsert({endpoint:j.endpoint,user_id:sbUser.id,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});
+  if(r&&r.error)throw r.error;
+}
+async function ntStatus(){
+  if(!ntOk()||!sb||!sbUser)return 'unsupported';
+  if(Notification.permission==='denied')return 'denied';
+  if(Notification.permission!=='granted'||ntGet(NT_OFF)==='1')return 'off';
+  try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();return sub?'on':'off'}catch(e){return 'off'}
+}
+async function ntEnable(){
+  if(!ntOk()||!sb||!sbUser)return 'unsupported';
+  let perm=Notification.permission;
+  if(perm==='default')perm=await Notification.requestPermission();
+  if(perm!=='granted')return perm==='denied'?'denied':'off';
+  try{await ntSubscribe();ntSet(NT_OFF,null);return 'on'}catch(e){return 'off'}
+}
+async function ntDisable(){
+  ntSet(NT_OFF,'1');
+  try{
+    const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+    if(sub){const ep=sub.endpoint;await sub.unsubscribe();if(sb&&sbUser)await sb.from('push_subs').delete().eq('endpoint',ep)}
+  }catch(e){}
+}
+async function ntRemoveThis(){
+  try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+    if(sub){await sb.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}
+}
+/* Samodejno: ko ima uporabnica cilj, ob prvem tapu telefon vpraša za dovoljenje. Izklopi jih lahko v profilu. */
+function ntAuto(){
+  if(!ntOk()||!sb||!sbUser||ntGet(NT_OFF)==='1'||!ST.goals.length)return;
+  if(Notification.permission==='granted'){ntSubscribe().catch(()=>{});return}
+  if(Notification.permission!=='default'||ntGet(NT_ASKED)==='1')return;
+  const once=()=>{document.removeEventListener('click',once,true);ntSet(NT_ASKED,'1');ntEnable().catch(()=>{})};
+  document.addEventListener('click',once,true);
+}
 async function sbSignOut(){
-  clearTimeout(pushT);await pushNow();
+  clearTimeout(pushT);await pushNow();await ntRemoveThis();
   try{await sb.auth.signOut()}catch(e){}
   try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY);localStorage.removeItem(UKEY)}catch(e){}
   location.reload();
@@ -2747,7 +2808,7 @@ function showLogin(){
   const fin=async()=>{
     wrapEl.remove();if(shell)shell.style.display='';
     try{await sb.from('profiles').upsert({user_id:sbUser.id,email:sbUser.email,consent_checkins:true,consent_at:new Date().toISOString()})}catch(e){}
-    await syncDown();render();toTop();
+    await syncDown();render();toTop();ntAuto();
   };
   const step1=()=>{
     msg.textContent='';
@@ -2799,7 +2860,8 @@ function showLogin(){
 async function boot(){
   if(!sb){if(hasAccess())render();else showGate();return}
   let sess=null;try{sess=(await sb.auth.getSession()).data.session}catch(e){}
-  if(sess){sbUser=sess.user;await checkCoach();await syncDown();render()}else showLogin();
+  ntReg();
+  if(sess){sbUser=sess.user;await checkCoach();await syncDown();render();ntAuto()}else showLogin();
   sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&sbUser){sbUser=null;location.reload()}});
   window.addEventListener('online',()=>{if(sbUser)pushNow()});
 }

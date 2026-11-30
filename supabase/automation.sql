@@ -122,3 +122,20 @@ begin
 end $$;
 revoke all on function public.send_friday_reminders(text, boolean) from public, anon, authenticated;
 select cron.schedule('petek-opomnik','0 15 * * 5','select public.send_friday_reminders()');
+
+-- Obvestila na telefonu (web push). Zasebni VAPID ključ in cron skrivnost sta v vaultu (vapid_private, push_cron_secret), ne v datoteki.
+-- Edge Function: supabase/functions/push-reminders (verify_jwt izklopljen, preverja glavo x-cron-secret).
+create table if not exists public.push_subs (
+  endpoint text primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  p256dh text not null, auth text not null,
+  created_at timestamptz not null default now(),
+  last_sent_at timestamptz, unanswered int not null default 0
+);
+alter table public.push_subs enable row level security;
+create policy "own push subs select" on public.push_subs for select to authenticated using (user_id = auth.uid());
+create policy "own push subs insert" on public.push_subs for insert to authenticated with check (user_id = auth.uid());
+create policy "own push subs update" on public.push_subs for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "own push subs delete" on public.push_subs for delete to authenticated using (user_id = auth.uid());
+-- vsak dan ob 17:00 UTC (18:00 po slovenskem zimskem času)
+-- select cron.schedule('push-opomnik','0 17 * * *',$$select net.http_post(url:='https://rhurspprpcqyblswbqbs.supabase.co/functions/v1/push-reminders', headers:=jsonb_build_object('Content-Type','application/json','x-cron-secret',(public.push_cfg()->>'cron_secret')), body:='{}'::jsonb)$$);
