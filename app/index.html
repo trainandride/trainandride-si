@@ -832,6 +832,7 @@ const LAWS=[
  {n:'Naj bo enostavno',x:'Začni z malim in odstrani ovire. Minimalna različica je vedno dovoljena.',p:'Pet minut je več kot nič.'},
  {n:'Naj bo zadovoljivo',x:'Označi uspeh takoj in praznuj majhne zmage.',p:'Vnos v aplikaciji, pogled na zadnje tedne.'}
 ];
+const AREA_OF_EX={'Gibanje po občutku':'Gibanje','Gibanje fiksni dnevi':'Gibanje','Prehrana':'Prehrana','Trenutek zase':'Mir'};
 const EXAMPLES=[
  {k:'Gibanje po občutku',cilj:'Postati močnejši za kolesarsko sezono',perWeek:2,planned:[],kdaj:'2-krat na teden, dan izberem sproti',kje:'doma ali v fitnesu',kaj:'30 minut vaj za moč',min:'10 minut vaj z lastno težo',identity:'krepi moč za kolo',anchor:'po delu, preden se uležem na kavč',ifthen:'Če do srede še nisem vadil, potem vadim v četrtek ali petek.',reward:'topel čaj in ena skladba po izbiri'},
  {k:'Gibanje fiksni dnevi',cilj:'Postati močnejši za kolesarsko sezono',perWeek:0,planned:[0,2,4],kdaj:'ob ponedeljkih, sredah in petkih po službi',kje:'doma v dnevni sobi',kaj:'30 minut vaj za moč',min:'10 minut vaj z lastno težo',identity:'krepi moč za kolo',anchor:'po prihodu domov in preoblačenju',ifthen:'Če me zmanjkuje energije, potem naredim samo 10 minut.',reward:'topel čaj in ena skladba po izbiri'},
@@ -861,7 +862,7 @@ function cleanGoal(g,log){
   if(g.notes&&typeof g.notes==='object') for(const k in g.notes){if(validDate(k)&&typeof g.notes[k]==='string'&&g.notes[k].trim()) N[k]=g.notes[k].slice(0,140)}
   return {
     id:String(g.id||('g'+Math.random().toString(36).slice(2,8))).slice(0,20),
-    cilj:String(g.cilj||'').slice(0,200),perWeek:Math.max(0,Math.min(7,Math.round(+g.perWeek||0))),kdaj:String(g.kdaj||'').slice(0,160),kje:String(g.kje||'').slice(0,160),kaj:String(g.kaj||'').slice(0,200),
+    cilj:String(g.cilj||'').slice(0,200),area:String(g.area||'').slice(0,24),perWeek:Math.max(0,Math.min(7,Math.round(+g.perWeek||0))),kdaj:String(g.kdaj||'').slice(0,160),kje:String(g.kje||'').slice(0,160),kaj:String(g.kaj||'').slice(0,200),
     min:String(g.min||'').slice(0,200),identity:String(g.identity||'').slice(0,160),anchor:String(g.anchor||'').slice(0,160),
     ifthen:String(g.ifthen||'').slice(0,240),reward:String(g.reward||'').slice(0,160),why:String(g.why||'').slice(0,300),
     planned:[...new Set(g.planned.map(Number).filter(n=>n>=0&&n<=6))].sort(),start:g.start,log:L,notes:N
@@ -899,7 +900,7 @@ let S={profile:null,log:{}};
 const ui={tab:'danes',weekOff:0,month:null,ci:'prev',sheetDay:null,code:'',form:null,gi:0,adding:false};
 function gv(i){
   const g=ST.goals[i];
-  return {profile:{name:ST.name,cilj:g.cilj||'',perWeek:g.perWeek||0,kdaj:g.kdaj,kje:g.kje,kaj:g.kaj,min:g.min,identity:g.identity,anchor:g.anchor,ifthen:g.ifthen,reward:g.reward,why:g.why||'',planned:g.planned,start:g.start},log:g.log,notes:g.notes||(g.notes={})};
+  return {profile:{name:ST.name,cilj:g.cilj||'',area:g.area||'',perWeek:g.perWeek||0,kdaj:g.kdaj,kje:g.kje,kaj:g.kaj,min:g.min,identity:g.identity,anchor:g.anchor,ifthen:g.ifthen,reward:g.reward,why:g.why||'',planned:g.planned,start:g.start},log:g.log,notes:g.notes||(g.notes={})};
 }
 function canAdd(today){return ST.goals.length>0&&(ST.unlocked||unlockInfo(gv(0),today).ok)}
 function useGoal(){
@@ -968,6 +969,14 @@ let toastTimer=null;
 function toast(msg){
   const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},2400);
+}
+function areaOf(p){
+  const a=String(p&&p.area||'').trim();if(a)return a;
+  const full=String(p&&(p.cilj||p.kaj)||'').trim();
+  const first=full.split(/\s[-–—:]\s|[:;,.]/)[0].trim();
+  if(first&&first.length<=22)return first;
+  const w=first.split(/\s+/).slice(0,2).join(' ');
+  return w.length>22?w.slice(0,21)+'…':w;
 }
 function goalSentence(p){const k=String(p.kaj||'');return [k.charAt(0).toUpperCase()+k.slice(1),String(p.kdaj||'').trim(),String(p.kje||'').trim()].filter(Boolean).join(', ')+'.'}
 function cleanFund(f){return {on:!!(f&&f.on),eur:Math.max(1,Math.min(50,Math.round(+(f&&f.eur)||2))),charity:String((f&&f.charity)||'').slice(0,80)}}
@@ -2067,7 +2076,7 @@ async function stickerBlob(type,kind,today,bg,gi){
   const ls=px=>{if(c.letterSpacing!==undefined)c.letterSpacing=px+'px'};
   const logo=()=>{ls(8);txt('TRAIN & RIDE',CX,1761.8,34,800,'#fff');ls(3);txt('with Teja Cerar',CX,1806,28,600,'rgba(255,255,255,.92)');ls(0)};
   const fit=(t,maxW,sz,w)=>{c.font=font(w,sz);let q=String(t||'');if(c.measureText(q).width<=maxW)return q;while(q.length&&c.measureText(q+'…').width>maxW)q=q.slice(0,-1);return q.trim()+'…'};
-  const gname=Gx=>Gx.profile.cilj||Gx.profile.kaj||'Cilj';
+  const gname=Gx=>areaOf(Gx.profile)||'Cilj';
   const cta=()=>{
     const l1='Rabiš podporo pri navadah?',l2='Pridruži se nam. Skupaj je lažje.',l3='trainandride.si';
     c.font=font(800,34);const w1=c.measureText(l1).width;c.font=font(700,36);const w2=c.measureText(l2).width;
@@ -2192,16 +2201,28 @@ function openProgressReport(today,mode){
   const dl=h('a',{class:'btn',download:'napredek.png'},'Prenesi sliko');
   const gen=async()=>{
     const my=++seq;img.removeAttribute('src');share.disabled=true;dl.setAttribute('aria-disabled','true');
-    let b=null;try{b=sh?await stickerBlob(style,curKind(),today,bgOn,gsel):(gsel==='all'?await progressBlobMulti(kind,today):await progressBlob(kind,today,gsel))}catch(e){}
+    let b=null;try{b=sh?await stickerBlob(style,curKind(),today,bgOn,gsel===null?(ui.gi||0):gsel):(gsel==='all'?await progressBlobMulti(kind,today):await progressBlob(kind,today,gsel))}catch(e){}
     if(my!==seq)return;
     if(!b){toast('Slike ni bilo mogoče narediti.');return}
     if(url)URL.revokeObjectURL(url);blob=b;url=URL.createObjectURL(b);img.src=url;dl.href=url;dl.download=nm();share.disabled=false;dl.removeAttribute('aria-disabled');img.classList.toggle('chk',sh&&!bgOn);
   };
+  const nbox=h('div',{class:'field',style:'gap:6px'});
+  const drawN=()=>{
+    nbox.hidden=!sh;if(!sh)return;
+    const idxs=gsel==='all'?ST.goals.map((_,i)=>i):[typeof gsel==='number'?gsel:(ui.gi||0)];
+    nbox.replaceChildren(h('span',{class:'hint',text:'Naziv na nalepki. Napiši, kar želiš.'}),...idxs.map(i=>{
+      const g=ST.goals[i];
+      const inp=h('input',{type:'text',maxlength:'24','aria-label':'Naziv cilja '+(i+1),value:areaOf(g),placeholder:'npr. Gibanje'});
+      let t=null;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{g.area=inp.value.trim().slice(0,24);save();gen()},500)});
+      return idxs.length>1?h('div',{class:'row',style:'gap:8px;flex-wrap:nowrap;align-items:center'},h('span',{class:'small muted',style:'min-width:52px',text:'Cilj '+(i+1)}),inp):inp;
+    }));
+  };
   const gseg=h('div',{class:'seg',role:'group','aria-label':'Cilji'});
   const drawG=()=>{
+    drawN();
     gseg.hidden=gsel===null;if(gsel===null)return;
     const short=t=>{t=String(t||'Cilj');return t.length>16?t.slice(0,15)+'…':t};
-    gseg.replaceChildren(...[['all','Vsi cilji']].concat(ST.goals.map((g,i)=>[i,short(g.cilj||g.kaj)])).map(([k,l])=>h('button',{class:'btn sm '+(gsel===k?'':'alt'),type:'button','aria-pressed':gsel===k?'true':'false',onclick:()=>{gsel=k;ui.repGoal=k;drawG();gen()}},l)));
+    gseg.replaceChildren(...[['all','Vsi cilji']].concat(ST.goals.map((g,i)=>[i,short(areaOf(g))])).map(([k,l])=>h('button',{class:'btn sm '+(gsel===k?'':'alt'),type:'button','aria-pressed':gsel===k?'true':'false',onclick:()=>{gsel=k;ui.repGoal=k;drawG();gen()}},l)));
   };
   const drawSeg=()=>{
     drawG();
@@ -2228,7 +2249,7 @@ function openProgressReport(today,mode){
   const ttl=sh?'Deli v svet':'Kako mi gre';
   const ov=h('div',{class:'rp-ov',role:'dialog','aria-label':ttl,onclick:e=>{if(e.target===ov)close()}},
     h('div',{class:'rp-in'},h('h2',{text:ttl}),
-      gseg,sh?bseg:null,sh?note:null,
+      gseg,nbox,sh?bseg:null,sh?note:null,
       sseg,seg,img,sh?share:dl,how,
       h('button',{class:'btn alt',type:'button',onclick:()=>close()},'Zapri')));
   const close=()=>{seq++;ov.remove();if(url)URL.revokeObjectURL(url)};
@@ -2429,7 +2450,7 @@ function viewGoal(today){
         h('div',{class:'task'},h('span',{class:'tn',text:'3'}),h('div',{style:'display:flex;flex-direction:column;gap:4px'},h('b',{text:'Postavi svoj cilj'}),h('span',{class:'small muted',text:'Izpolni obrazec spodaj. Obvezni so samo cilj, kaj naredim, dnevi in minimalna različica.'}))))));
   }
   const f=ui.form||(ui.form={
-    name:ST.name||'',cilj:p?p.cilj||'':'',perWeek:p?p.perWeek||0:0,kdaj:p?p.kdaj:'',kje:p?p.kje:'',kaj:p?p.kaj:'',min:p?p.min:'',identity:p?p.identity:'',anchor:p?p.anchor:'',ifthen:p?p.ifthen:'',reward:p?p.reward:'',why:p?p.why||'':'',
+    name:ST.name||'',cilj:p?p.cilj||'':'',area:p?p.area||'':'',perWeek:p?p.perWeek||0:0,kdaj:p?p.kdaj:'',kje:p?p.kje:'',kaj:p?p.kaj:'',min:p?p.min:'',identity:p?p.identity:'',anchor:p?p.anchor:'',ifthen:p?p.ifthen:'',reward:p?p.reward:'',why:p?p.why||'':'',
     planned:p?p.planned.slice():[0,2,4],start:p?p.start:(adding?today:GROUP_START)
   });
   const msg=h('p',{class:'err',id:'form-err',role:'alert'});
@@ -2465,8 +2486,8 @@ function viewGoal(today){
   if(isFirst) form.append(sec('','Tvoje ime *',field('f-name','Tvoje ime','Obvezno. Pojavi se v besedilu za ponedeljkov check-in.',{maxlength:'60'},null,true)));
   form.append(sec('','Poskusi s primerom',h('span',{class:'hint',text:'Če klikneš primer, se vsa polja napolnijo, da lažje razumeš, kako izgleda dober cilj. Nato jih poljubno spremeniš. Če primera ne želiš, tapni nanj še enkrat in polja se izpraznijo.'}),
     h('div',{class:'chips'},EXAMPLES.map(ex=>h('button',{class:'chip',type:'button','aria-pressed':f._ex===ex.k?'true':'false',onclick:()=>{
-      if(f._ex===ex.k){Object.assign(f,{_ex:null,cilj:'',perWeek:0,planned:[0,2,4],kdaj:'',kje:'',kaj:'',min:'',identity:'',anchor:'',ifthen:'',reward:'',why:''});render();return}
-      f._ex=ex.k;Object.assign(f,{cilj:ex.cilj,perWeek:ex.perWeek,planned:ex.planned.slice(),kdaj:ex.kdaj,kje:ex.kje,kaj:ex.kaj,min:ex.min,identity:ex.identity,anchor:ex.anchor,ifthen:ex.ifthen,reward:ex.reward,why:''});render();
+      if(f._ex===ex.k){Object.assign(f,{_ex:null,area:'',cilj:'',perWeek:0,planned:[0,2,4],kdaj:'',kje:'',kaj:'',min:'',identity:'',anchor:'',ifthen:'',reward:'',why:''});render();return}
+      f._ex=ex.k;Object.assign(f,{area:AREA_OF_EX[ex.k]||'',cilj:ex.cilj,perWeek:ex.perWeek,planned:ex.planned.slice(),kdaj:ex.kdaj,kje:ex.kje,kaj:ex.kaj,min:ex.min,identity:ex.identity,anchor:ex.anchor,ifthen:ex.ifthen,reward:ex.reward,why:''});render();
     }},ex.k)))));
   form.append(sec('1','Cilj *',field('f-cilj','Cilj','Kaj želiš doseči? npr. postati močnejši za kolesarsko sezono',{maxlength:'200'},null,true)));
   form.append(sec('2','Kako ga izvajam',
@@ -2511,7 +2532,7 @@ function viewGoal(today){
     if(need.length){msg.textContent='Dopolni: '+need.map(x=>x[1]).join(', ')+'.';return}
     if(!f.perWeek&&!f.planned.length){msg.textContent='Izberi vsaj en dan v tednu ali število izvedb na teden.';return}
     if(!validDate(f.start)){msg.textContent='Izberi veljaven datum začetka.';return}
-    const fields={cilj:f.cilj.trim(),perWeek:f.perWeek||0,kdaj:f.kdaj.trim(),kje:f.kje.trim(),kaj:f.kaj.trim(),min:f.min.trim(),identity:f.identity.trim(),anchor:f.anchor.trim(),ifthen:f.ifthen.trim(),reward:f.reward.trim(),why:(f.why||'').trim(),planned:f.perWeek?[]:f.planned.slice().sort()};
+    const fields={area:(f.area||'').trim().slice(0,24),cilj:f.cilj.trim(),perWeek:f.perWeek||0,kdaj:f.kdaj.trim(),kje:f.kje.trim(),kaj:f.kaj.trim(),min:f.min.trim(),identity:f.identity.trim(),anchor:f.anchor.trim(),ifthen:f.ifthen.trim(),reward:f.reward.trim(),why:(f.why||'').trim(),planned:f.perWeek?[]:f.planned.slice().sort()};
     if(adding){
       ST.goals.push({id:'g'+Date.now().toString(36),...fields,start:today,log:{}});
       ui.gi=ST.goals.length-1;ui.adding=false;
