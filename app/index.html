@@ -511,7 +511,7 @@ const wd=s=>(parse(s).getDay()+6)%7;
 const weekStart=s=>addDays(s,-wd(s));
 const isGood=s=>s==='done'||s==='min';
 const isBad=s=>s==='miss'||s==='missed';
-const GROUP_START='2026-10-01'; /* TESTNO: pred zagonom skupine vrni na 2026-12-01 */
+const GROUP_START='2026-12-01';
 
 function dayState(S,day,today){
   const p=S.profile;
@@ -2525,7 +2525,7 @@ function viewGoal(today){
   form.append(optDet);
   if(isFirst){
     const date=h('input',{id:'f-start',type:'date','aria-label':'Začetek',value:f.start});date.addEventListener('input',()=>{if(validDate(date.value))f.start=date.value});
-    form.append(sec('','Začetek',h('span',{class:'hint',text:'Skupina začne '+fmtDate(GROUP_START)+' Za preizkus nastavi današnji datum.'}),date));
+    form.append(sec('','Začetek',h('span',{class:'hint',text:'Skupina začne '+fmtDate(GROUP_START)+'.'}),date));
   }
   form.append(msg,h('button',{class:'btn',type:'button',onclick:()=>{
     const need=[...(isFirst?[['name','Ime']]:[]),['cilj','Cilj'],['kaj','Kaj naredim'],['min','Minimalna različica']].filter(([k])=>!(f[k]||'').trim());
