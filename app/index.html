@@ -2451,7 +2451,7 @@ function viewGoal(today){
   }
   const f=ui.form||(ui.form={
     name:ST.name||'',cilj:p?p.cilj||'':'',area:p?p.area||'':'',perWeek:p?p.perWeek||0:0,kdaj:p?p.kdaj:'',kje:p?p.kje:'',kaj:p?p.kaj:'',min:p?p.min:'',identity:p?p.identity:'',anchor:p?p.anchor:'',ifthen:p?p.ifthen:'',reward:p?p.reward:'',why:p?p.why||'':'',
-    planned:p?p.planned.slice():[0,2,4],start:p?p.start:(adding?today:GROUP_START)
+    planned:p?p.planned.slice():[0,2,4],start:p?p.start:(adding?today:(today>GROUP_START?today:GROUP_START))
   });
   const msg=h('p',{class:'err',id:'form-err',role:'alert'});
   const form=h('form',{novalidate:true,onsubmit:e=>e.preventDefault()});
@@ -2523,10 +2523,6 @@ function viewGoal(today){
   optDet.open=f._optOpen!=null?!!f._optOpen:hasOpt;
   optDet.addEventListener('toggle',()=>{f._optOpen=optDet.open});
   form.append(optDet);
-  if(isFirst){
-    const date=h('input',{id:'f-start',type:'date','aria-label':'Začetek',value:f.start});date.addEventListener('input',()=>{if(validDate(date.value))f.start=date.value});
-    form.append(sec('','Začetek',h('span',{class:'hint',text:'Skupina začne '+fmtDate(GROUP_START)+'.'}),date));
-  }
   form.append(msg,h('button',{class:'btn',type:'button',onclick:()=>{
     const need=[...(isFirst?[['name','Ime']]:[]),['cilj','Cilj'],['kaj','Kaj naredim'],['min','Minimalna različica']].filter(([k])=>!(f[k]||'').trim());
     if(need.length){msg.textContent='Dopolni: '+need.map(x=>x[1]).join(', ')+'.';return}
