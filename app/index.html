@@ -570,7 +570,8 @@ function weekSummary(S,ws,today){
     days.push({day,state,planned:!S.profile.perWeek&&S.profile.planned.includes(i)});
     if(isGood(state))good++;else if(isBad(state))bad++;
   }
-  const target=S.profile.perWeek||S.profile.planned.length;
+  const avail=days.filter(d=>d.day>=S.profile.start).length;
+  const target=S.profile.perWeek?Math.min(S.profile.perWeek,avail):days.filter(d=>d.planned&&d.day>=S.profile.start).length;
   const pct=target?Math.min(1,good/target):null;
   const den=good+bad;
   return {days,good,bad,target,pct,rate:den?good/den:null};
@@ -1439,7 +1440,7 @@ function popOverlay(inner){
   const ov=h('div',{class:'pop-ov',role:'dialog','aria-modal':'true',onclick:e=>{if(e.target===ov)ov.remove()}},inner);
   document.body.append(ov);histOverlay(ov,reuse);swipeClose(ov,inner,()=>ov.remove());return ov;
 }
-function myWhy(){const g=ST.goals[ui.gi||0]||ST.goals[0]||{};return String(g.why||'').trim()}
+function myWhy(gi){const g=ST.goals[gi==null?(ui.gi||0):gi]||ST.goals[0]||{};return String(g.why||'').trim()}
 function whyBox(){const w=myWhy();return w?h('div',{class:'todo'},h('b',{text:'Spomni se, zakaj si začela'}),w):null}
 const WEEK_MISS=0.7;
 function weekMissInfo(today){
@@ -1777,14 +1778,15 @@ async function reportBlob(ws,today){
 }
 
 /* ===== Kako mi gre: poročilo (PNG) ===== */
-function repPeriod(kind,today){
+function repPeriod(kind,today,G){
+  G=G||S;
   const cws=weekStart(today);const t=parse(today);
   if(kind==='week'||kind==='pweek'){
-    const ws=kind==='week'?cws:addDays(cws,-7);const sm=weekSummary(S,ws,today);
+    const ws=kind==='week'?cws:addDays(cws,-7);const sm=weekSummary(G,ws,today);
     return {kind:'week',label:fmtRange(ws),title:kind==='week'?'Ta teden':'Prejšnji teden',days:sm.days,good:sm.good,target:sm.target,pct:sm.pct,mpct:kind==='week'?sm.rate:sm.pct,word:'teden',ws,rk:kind==='week'?'week':'pweek',seed:Math.floor(parse(ws).getTime()/6048e5)};
   }
   let y=t.getFullYear(),m=t.getMonth();if(kind==='pmonth'){m--;if(m<0){m=11;y--}}
-  const ms=monthSummary(S,y,m,today);const den=ms.good+ms.bad;
+  const ms=monthSummary(G,y,m,today);const den=ms.good+ms.bad;
   return {kind:'month',label:MONTHS[m].charAt(0).toUpperCase()+MONTHS[m].slice(1)+' '+y,title:kind==='month'?'Ta mesec':'Prejšnji mesec',cells:ms.cells,lead:ms.lead,good:ms.good,target:den,pct:ms.pct,word:'mesec',rk:kind,seed:y*12+m,...(()=>{const g=[0,0,0,0,0,0,0],b=[0,0,0,0,0,0,0];ms.cells.forEach(c=>{const w=wd(c.day);if(isGood(c.state))g[w]++;else if(isBad(c.state))b[w]++});
       const mx=a=>{let i=0;a.forEach((v,k)=>{if(v>a[i])i=k});return a[i]>0?i:null};return {wdBest:mx(g),wdWorst:mx(b)}})()};
 }
@@ -1850,8 +1852,101 @@ function repMotivation(P){
   if(P.rk==='pmonth')blocks.push({t:pick(REP_NEXT.length?[REP_NEXT[tier]]:[''],0),sz:28,w:800,col:'#fff',gap:0,top:10});
   return {h:heads[tier],blocks};
 }
-async function progressBlob(kind,today){
-  const G=S;const p=G.profile;const P=repPeriod(kind,today);const mot=repMotivation(P);
+async function progressBlobMulti(kind,today){
+  const Gs=ST.goals.map((_,i)=>gv(i));
+  const Ps=Gs.map(G=>repPeriod(kind,today,G));
+  const P0=Ps[0];const isM=P0.kind==='month';
+  let tg=0,tt=0;Ps.forEach(P=>{if(P.target){tg+=isM?P.good:Math.min(P.good,P.target);tt+=P.target}});
+  const tpct=tt?tg/tt:null;
+  const P={kind:P0.kind,rk:P0.rk,title:P0.title,label:P0.label,pct:tpct,mpct:tpct,target:tt,seed:P0.seed,wdBest:null,wdWorst:null};
+  const mot=repMotivation(P);
+  try{await document.fonts.ready}catch(e){}
+  const FF=(getComputedStyle(document.body).fontFamily||'Arial, sans-serif');
+  const W=1080,M=56,IW=W-2*M-80;
+  const font=(w,sz)=>w+' '+sz+'px '+FF;
+  const meas=document.createElement('canvas').getContext('2d');
+  const wrap=(ctx,text,maxW,maxLines)=>{
+    const words=String(text||'').trim().split(/\s+/).filter(Boolean);const lines=[];let cur='';
+    for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}
+    if(cur)lines.push(cur);
+    if(lines.length>maxLines){lines.length=maxLines;let l=lines[maxLines-1];while(l.length&&ctx.measureText(l+'…').width>maxW)l=l.slice(0,-1);lines[maxLines-1]=l.replace(/[\s.,;:]+$/,'')+'…'}
+    return lines;
+  };
+  const mb=mot.blocks.map(b=>{meas.font=font(b.w,b.sz);const lh=Math.round(b.sz*1.38);return {...b,lh,lines:wrap(meas,b.t,IW,6)}});
+  const motH=92+mb.reduce((a,b)=>a+(b.top||0)+b.lines.length*b.lh+b.gap,0)+30;
+  const n=Gs.length;const goalH=isM?300:326;
+  const H=240+250+24+n*(goalH+20)+186+motH+24+100;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+  c.fillStyle='#F2F2F7';c.fillRect(0,0,W,H);c.textBaseline='alphabetic';
+  const ls=px=>{if(c.letterSpacing!==undefined)c.letterSpacing=px+'px'};
+  const lab=(t,x,y,col,al)=>{c.font=font(700,24);c.fillStyle=col||'#636366';c.textAlign=al||'left';ls(3);c.fillText(t.toUpperCase(),x,y);ls(0)};
+  lab('Kako mi gre · '+P.title,M,86);
+  c.font=font(800,64);c.fillStyle='#1C1C1E';c.textAlign='left';c.fillText(ST.name||'Moj napredek',M,156);
+  c.font=font(400,30);c.fillStyle='#636366';c.fillText(P.label,M,204);
+  const ring=(cx,cy,r,lw,frac)=>{c.lineWidth=lw;c.lineCap='round';c.strokeStyle='#D8F0E2';c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke();
+    if(frac>0){c.strokeStyle='#1E8E5A';c.beginPath();c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,frac));c.stroke()}};
+  let y=240;
+  c.fillStyle='#fff';rr(M,y,W-2*M,250,32);c.fill();
+  ring(M+40+90,y+125,70,20,tpct||0);
+  c.font=font(800,38);c.fillStyle='#1C1C1E';c.textAlign='center';c.fillText(tpct==null?'–':Math.round(tpct*100)+' %',M+40+90,y+125+15);c.textAlign='left';
+  const tx=M+40+180+40;
+  lab('Skupaj · '+n+(n===2?' cilja':' cilji'),tx,y+84,'#177A4C');
+  c.font=font(800,44);c.fillStyle='#1C1C1E';
+  wrap(c,tg+' od '+tt+(isM?' dni z vnosom':' načrtovanih dni'),W-M-40-tx,2).forEach((l,i)=>c.fillText(l,tx,y+140+i*52));
+  y+=250+24;
+  const col={done:['#DDF2E5','#0F5E39'],min:['#FBEBC8','#7A4F00'],rest:['#DFE8F4','#2F4F78'],miss:['#F8E0D9','#8E2E19'],missed:['#F8E0D9','#8E2E19']};
+  const mark=(st,ix,iy,cc)=>{c.lineWidth=5;c.lineCap='round';c.lineJoin='round';c.strokeStyle=cc;
+    if(st==='done'){c.beginPath();c.moveTo(ix-10,iy);c.lineTo(ix-3,iy+8);c.lineTo(ix+11,iy-8);c.stroke()}
+    else if(st==='min'){c.lineWidth=4;c.beginPath();c.arc(ix,iy,11,0,Math.PI*2);c.stroke();c.fillStyle=cc;c.beginPath();c.moveTo(ix,iy-11);c.arc(ix,iy,11,-Math.PI/2,Math.PI/2);c.closePath();c.fill()}
+    else if(st==='rest'){c.beginPath();c.moveTo(ix-4,iy-9);c.lineTo(ix-4,iy+9);c.moveTo(ix+4,iy-9);c.lineTo(ix+4,iy+9);c.stroke()}
+    else{c.beginPath();c.moveTo(ix-8,iy-8);c.lineTo(ix+8,iy+8);c.moveTo(ix+8,iy-8);c.lineTo(ix-8,iy+8);c.stroke()}};
+  Gs.forEach((G,i)=>{
+    const Pi=Ps[i];const pr=G.profile;
+    c.fillStyle='#fff';rr(M,y,W-2*M,goalH,32);c.fill();
+    ring(M+40+52,y+40+56,44,14,Pi.pct||0);
+    c.font=font(800,22);c.fillStyle='#1C1C1E';c.textAlign='center';c.fillText(Pi.pct==null?'–':Math.round(Pi.pct*100)+' %',M+40+52,y+40+56+9);c.textAlign='left';
+    const nx=M+40+130;
+    lab('Cilj '+(i+1),nx,y+56,'#177A4C');
+    c.font=font(800,36);c.fillStyle='#1C1C1E';
+    const nl=wrap(c,pr.cilj||pr.kaj||'',W-M-40-nx,2);nl.forEach((l,k)=>c.fillText(l,nx,y+102+k*42));
+    c.font=font(700,28);c.fillStyle='#177A4C';
+    const good=isM?Pi.good:Math.min(Pi.good,Pi.target);
+    c.fillText(Pi.target?good+' od '+Pi.target+(isM?' dni':' načrtovanih dni')+' · serija '+streak(G,today):'Cilj se je začel med tednom',nx,y+102+nl.length*42+8);
+    const ty=y+214;
+    if(!isM){
+      const cw=(IW-6*10)/7;
+      Pi.days.forEach((d,k)=>{
+        const x=M+40+k*(cw+10),cc=col[d.state];
+        if(cc){c.fillStyle=cc[0];rr(x,ty,cw,80,16);c.fill()}else{c.fillStyle='#fff';rr(x,ty,cw,80,16);c.fill();c.setLineDash([8,8]);c.lineWidth=3;c.strokeStyle='#C7C7CC';c.stroke();c.setLineDash([])}
+        c.textAlign='center';c.font=font(700,22);c.fillStyle=cc?cc[1]:'#8E8E93';c.fillText(DAYS[k],x+cw/2,ty+28);
+        if(cc)mark(d.state,x+cw/2,ty+56,cc[1]);
+        c.textAlign='left';
+      });
+    }else{
+      const dn=Pi.cells.length,gp=5,cw=(IW-(dn-1)*gp)/dn;
+      Pi.cells.forEach((cell,k)=>{const cc=col[cell.state];c.fillStyle=cc?cc[0]:'#EBEBF0';rr(M+40+k*(cw+gp),ty,cw,56,6);c.fill()});
+      c.font=font(400,22);c.fillStyle='#8E8E93';c.textAlign='left';c.fillText('1',M+40,ty+84);c.textAlign='right';c.fillText(String(dn),M+40+IW,ty+84);c.textAlign='left';
+    }
+    y+=goalH+20;
+  });
+  y+=4;
+  const sts=[[String(Math.max(...Gs.map(G=>longestStreak(G,today)))),'najdaljša serija'],[String(Gs.reduce((a,G)=>a+totalDone(G,today),0)),'dni skupaj'],[String(n),n===2?'aktivna cilja':'aktivni cilji']];
+  const sw=(W-2*M-2*18)/3;
+  sts.forEach(([nn,l],i)=>{const x=M+i*(sw+18);c.fillStyle='#fff';rr(x,y,sw,150,24);c.fill();
+    c.textAlign='center';c.font=font(800,56);c.fillStyle='#177A4C';c.fillText(nn,x+sw/2,y+80);c.font=font(400,24);c.fillStyle='#636366';c.fillText(l,x+sw/2,y+120)});
+  c.textAlign='left';y+=150+36;
+  c.fillStyle='#177A4C';rr(M,y,W-2*M,motH,32);c.fill();
+  lab(mot.h,M+40,y+60,'#CFEFDC');
+  let ty2=y+92;
+  mb.forEach(b=>{ty2+=b.top||0;c.font=font(b.w,b.sz);c.fillStyle=b.col;b.lines.forEach((l,i)=>c.fillText(l,M+40,ty2+b.lh*(i+1)-8));ty2+=b.lines.length*b.lh+b.gap});
+  y+=motH+24;
+  c.font=font(700,24);c.fillStyle='#636366';ls(2);c.fillText('TRAIN & RIDE · WITH TEJA CERAR',M,H-44);
+  c.fillStyle='#177A4C';c.textAlign='right';c.fillText('✓ MAŠ TO',W-M,H-44);ls(0);
+  return await new Promise(res=>cv.toBlob(res,'image/png'));
+}
+async function progressBlob(kind,today,gi){
+  const G=typeof gi==='number'?gv(gi):S;const p=G.profile;const P=repPeriod(kind,today,G);const mot=repMotivation(P);
   try{await document.fonts.ready}catch(e){}
   const FF=(getComputedStyle(document.body).fontFamily||'Arial, sans-serif');
   const W=1080,M=56;
@@ -1864,7 +1959,7 @@ async function progressBlob(kind,today){
     if(lines.length>maxLines){lines.length=maxLines;let l=lines[maxLines-1];while(l.length&&ctx.measureText(l+'…').width>maxW)l=l.slice(0,-1);lines[maxLines-1]=l.replace(/[\s.,;:]+$/,'')+'…'}
     return lines;
   };
-  const why=myWhy();
+  const why=myWhy(typeof gi==='number'?gi:null);
   meas.font=font(400,30);
   meas.font=font(400,28);const wLines=why?wrap(meas,why,W-2*M-80,3):[];
   const mb=mot.blocks.map(b=>{meas.font=font(b.w,b.sz);const lh=Math.round(b.sz*1.38);return {...b,lh,lines:wrap(meas,b.t,W-2*M-80,6)}});
@@ -1942,8 +2037,10 @@ async function progressBlob(kind,today){
 /* ---------- Nalepke za Instagram (prosojen PNG) ---------- */
 const STICKERS=[['report','Poročilo'],['streak','Serija'],['week','Teden'],['month','Mesec'],['badge','Značka']];
 function dniF(n){const a=n%100;return a===1?'dan':a===2?'dneva':(a===3||a===4)?'dni':'dni'}
-async function stickerBlob(type,kind,today,bg){
-  const G=S;const p=G.profile;
+async function stickerBlob(type,kind,today,bg,gi){
+  const multi=gi==='all'&&ST.goals.length>1;
+  const Gs=multi?ST.goals.map((_,i)=>gv(i)):null;
+  const G=typeof gi==='number'?gv(gi):S;const p=G.profile;
   try{await document.fonts.ready}catch(e){}
   const FF=(getComputedStyle(document.body).fontFamily||'Arial, sans-serif');
   const W=1080,H=1920,CX=W/2;
@@ -1969,8 +2066,66 @@ async function stickerBlob(type,kind,today,bg){
   const base=(top,F,L)=>top+((L==null?(A+D)*F:L)-(A+D)*F)/2+A*F;
   const ls=px=>{if(c.letterSpacing!==undefined)c.letterSpacing=px+'px'};
   const logo=()=>{ls(8);txt('TRAIN & RIDE',CX,1761.8,34,800,'#fff');ls(3);txt('with Teja Cerar',CX,1806,28,600,'rgba(255,255,255,.92)');ls(0)};
+  const fit=(t,maxW,sz,w)=>{c.font=font(w,sz);let q=String(t||'');if(c.measureText(q).width<=maxW)return q;while(q.length&&c.measureText(q+'…').width>maxW)q=q.slice(0,-1);return q.trim()+'…'};
+  const gname=Gx=>Gx.profile.cilj||Gx.profile.kaj||'Cilj';
+  const cta=()=>{
+    const l1='Rabiš podporo pri navadah?',l2='Pridruži se nam. Skupaj je lažje.',l3='trainandride.si';
+    c.font=font(800,34);const w1=c.measureText(l1).width;c.font=font(700,36);const w2=c.measureText(l2).width;
+    const w=Math.max(w1,w2)+88,hh=176,x=CX-w/2,yy=1478;
+    c.fillStyle=bg?'#235641':'rgba(10,24,18,.82)';rr(x,yy,w,hh,44);c.fill();if(bg){c.lineWidth=3;c.strokeStyle='#3E8F69';c.stroke()}
+    txt(l1,CX,yy+58,34,800,'#8FE3B5','center',false);txt(l2,CX,yy+104,36,700,'#fff','center',false);ls(2);txt(l3,CX,yy+146,28,600,'#cfe8da','center',false);ls(0);
+  };
+  const BOT=1440;
+  const drawMulti=()=>{
+    const n=Gs.length;
+    if(type==='streak'){
+      let vals=Gs.map(Gx=>streak(Gx,today)),lab='dni zapored';
+      if(vals.every(v=>!v)){vals=Gs.map(Gx=>totalDone(Gx,today));lab='dni skupaj'}
+      const SZ=n===2?290:210,colW=n===2?420:330,T=BOT-SZ-253;
+      Gs.forEach((Gx,i)=>{const x=CX+(i-(n-1)/2)*colW;txt(String(vals[i]),x,base(T,SZ,SZ),SZ,900,'#fff');txt(fit(gname(Gx),colW-30,42,700),x,base(T+SZ+8,42),42,700,'#fff')});
+      const yL=T+SZ+8+52+20;txt(lab,CX,base(yL,64),64,700,'#fff');
+      const t='vztrajam pri svojih ciljih';c.font=font(800,38);const w=c.measureText(t).width+68,top=yL+77.44+30;
+      c.fillStyle=bg?'#235641':'rgba(15,40,28,.78)';rr(CX-w/2,top,w,74,37);c.fill();if(bg){c.lineWidth=3;c.strokeStyle='#3E8F69';c.stroke()}txt(t,CX,top+14+A*38,38,800,'#8FE3B5','center',false);
+    }else if(type==='week'){
+      const pk=kind==='pweek'?'pweek':'week';const Ps=Gs.map(Gx=>repPeriod(pk,today,Gx));
+      const r=42,gap=20,rowW=7*2*r+6*gap,x0=CX-rowW/2;
+      const bh=76+n*170+40+130,T=BOT-bh;
+      txt(kind==='pweek'?'Moj prejšnji teden':'Moj teden',CX,base(T,56),56,800,'#fff');
+      let y0=T+90,lastCy=0,tg=0,tt=0;
+      Ps.forEach((P,i)=>{
+        txt(fit(gname(Gs[i]),rowW,38,800),x0,base(y0,38),38,800,'#fff','left');
+        const cy=y0+52+r;lastCy=cy;
+        P.days.forEach((d,k)=>{const x=x0+r+k*(2*r+gap);c.fillStyle=col(d.state);c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=14;c.shadowOffsetY=4;c.beginPath();c.arc(x,cy,r,0,Math.PI*2);c.fill();shadowOff();
+          const mk=(d.state==='done'||d.state==='min')?'✓':d.state==='rest'?'·':'';if(mk)txt(mk,x,base(cy-r,46,2*r),46,900,'#fff','center',false)});
+        if(P.target){tg+=Math.min(P.good,P.target);tt+=P.target}
+        y0+=170;
+      });
+      DAYS.forEach((d,k)=>txt(d,x0+r+k*(2*r+gap),lastCy+r+38,30,700,'#fff'));
+      const n2='od '+tt+' '+dniF(tt);
+      c.font=font(900,110);const w1=c.measureText(String(tg)+' ').width;c.font=font(700,56);const w2=c.measureText(n2).width;
+      const sx=CX-(w1+w2)/2,by=base(lastCy+r+66,110);
+      txt(String(tg)+' ',sx,by,110,900,'#fff','left');txt(n2,sx+w1,by,56,700,'#fff','left');
+    }else if(type==='month'){
+      const pk=kind==='pmonth'?'pmonth':'month';const Ps=Gs.map(Gx=>repPeriod(pk,today,Gx));
+      const dn=Ps[0].cells.length,cw=24,gp=6,rowW=dn*cw+(dn-1)*gp,x0=CX-rowW/2;
+      const bh=110+n*144+20+50,T=BOT-bh;
+      const mi=(parse(today).getMonth()+(kind==='pmonth'?11:0))%12;
+      txt('Moj '+MONTHS[mi],CX,base(T,70),70,900,'#fff');
+      let y0=T+110,tg=0,tt=0;
+      Ps.forEach((P,i)=>{
+        txt(fit(gname(Gs[i]),rowW-140,36,800),x0,base(y0,36),36,800,'#fff','left');
+        txt(P.pct==null?'–':Math.round(P.pct*100)+' %',x0+rowW,base(y0,36),36,800,'#fff','right');
+        P.cells.forEach((cell,k)=>{c.fillStyle=col(cell.state);c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=8;c.shadowOffsetY=2;rr(x0+k*(cw+gp),y0+50,cw,60,7);c.fill();shadowOff()});
+        tg+=P.good;tt+=P.target;y0+=144;
+      });
+      txt(tg+' od '+tt+' '+dniF(tt)+(tt?' · '+Math.round(tg/tt*100)+' %':''),CX,base(y0+4,44),44,700,'#fff');
+    }
+  };
   const st0=streak(G,today);
-  if(type==='streak'){
+  const dyOf={streak:-190,week:-190,month:-215}[type]||-220;
+  c.save();if(!(multi&&type!=='badge'))c.translate(0,dyOf);
+  if(multi&&type!=='badge'){drawMulti()}
+  else if(type==='streak'){
     const tot=totalDone(G,today);const big=st0>=1?st0:tot;
     const lab=st0>=1?dniF(big)+' zapored':dniF(big)+' skupaj';
     txt(String(big),CX,base(1040,340,340),340,900,'#fff');
@@ -2002,19 +2157,21 @@ async function stickerBlob(type,kind,today,bg){
     P.cells.forEach((cell,k)=>{c.fillStyle=col(cell.state);c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=12;c.shadowOffsetY=3;rr(x0+(k%6)*(sz+g),gy+Math.floor(k/6)*(sz+g),sz,sz,22);c.fill();shadowOff()});
     txt(P.good+' '+dniF(P.good)+' od '+P.target+(P.pct==null?'':' · '+Math.round(P.pct*100)+' %'),CX,base(gy+rows*(sz+g)-g+44,44),44,700,'#fff');
   }else{
-    const n=Math.max(1,diffDays(p.start,today)+1);
+    const n=Math.max(1,diffDays(multi?Gs.reduce((m,Gx)=>Gx.profile.start<m?Gx.profile.start:m,Gs[0].profile.start):p.start,today)+1);
     c.fillStyle=bg?'#1D4333':'rgba(10,24,18,.82)';rr(150,980,780,516.8,56);c.fill();if(bg){c.lineWidth=4;c.strokeStyle='#3E8F69';c.stroke()}
     ls(6);txt('ZIMSKI IZZIV',CX,base(1044,34),34,800,'#8FE3B5','center',false);ls(0);
     txt('Vztrajam',CX,base(1107.1,92,96.6),92,900,'#fff','center',false);
     txt('že '+n+' '+dniF(n),CX,base(1107.1+96.6,92,96.6),92,900,'#fff','center',false);
-    txt('Enkrat zgrešiš, ni panike.',CX,base(1326.3,44),44,400,'#cfe8da','center',false);
-    txt('Dvakrat zaporedoma ne.',CX,base(1326.3+53.24,44),44,400,'#cfe8da','center',false);
+    txt('Zgrešen dan ni konec poti.',CX,base(1326.3,44),44,400,'#cfe8da','center',false);
+    txt('Pomembno je, da se vrneš.',CX,base(1326.3+53.24,44),44,400,'#cfe8da','center',false);
   }
-  logo();
+  c.restore();
+  cta();logo();
   return await new Promise(res=>cv.toBlob(res,'image/png'));
 }
 function openProgressReport(today,mode){
   const sh=mode==='share';
+  let gsel=(ST.goals.length>1)?((typeof ui.repGoal==='number'&&ui.repGoal<ST.goals.length)?ui.repGoal:'all'):null;
   let kind=ui.repKind||'week';let style=sh?(ui.shStyle||'streak'):'report';let per=ui.shPer||'cur';let bgOn=!!ui.shBg;let blob=null,url=null,seq=0;
   const img=h('img',{alt:sh?'Nalepka':'Poročilo',style:'min-height:120px'});
   const seg=h('div',{class:'seg',role:'group','aria-label':'Obdobje'});
@@ -2035,12 +2192,19 @@ function openProgressReport(today,mode){
   const dl=h('a',{class:'btn',download:'napredek.png'},'Prenesi sliko');
   const gen=async()=>{
     const my=++seq;img.removeAttribute('src');share.disabled=true;dl.setAttribute('aria-disabled','true');
-    let b=null;try{b=sh?await stickerBlob(style,curKind(),today,bgOn):await progressBlob(kind,today)}catch(e){}
+    let b=null;try{b=sh?await stickerBlob(style,curKind(),today,bgOn,gsel):(gsel==='all'?await progressBlobMulti(kind,today):await progressBlob(kind,today,gsel))}catch(e){}
     if(my!==seq)return;
     if(!b){toast('Slike ni bilo mogoče narediti.');return}
     if(url)URL.revokeObjectURL(url);blob=b;url=URL.createObjectURL(b);img.src=url;dl.href=url;dl.download=nm();share.disabled=false;dl.removeAttribute('aria-disabled');img.classList.toggle('chk',sh&&!bgOn);
   };
+  const gseg=h('div',{class:'seg',role:'group','aria-label':'Cilji'});
+  const drawG=()=>{
+    gseg.hidden=gsel===null;if(gsel===null)return;
+    const short=t=>{t=String(t||'Cilj');return t.length>16?t.slice(0,15)+'…':t};
+    gseg.replaceChildren(...[['all','Vsi cilji']].concat(ST.goals.map((g,i)=>[i,short(g.cilj||g.kaj)])).map(([k,l])=>h('button',{class:'btn sm '+(gsel===k?'':'alt'),type:'button','aria-pressed':gsel===k?'true':'false',onclick:()=>{gsel=k;ui.repGoal=k;drawG();gen()}},l)));
+  };
   const drawSeg=()=>{
+    drawG();
     if(sh){
       bseg.replaceChildren(...[[false,'Prosojna nalepka'],[true,'Z ozadjem']].map(([v,l])=>h('button',{class:'btn sm '+(bgOn===v?'':'alt'),type:'button','aria-pressed':bgOn===v?'true':'false',onclick:()=>{bgOn=v;ui.shBg=v;drawSeg();gen()}},l)));
       share.textContent=bgOn?'Shrani sliko':'Shrani nalepko';how.hidden=bgOn;note.hidden=false;note.textContent=bgOn?'Že pripravljena zgodba z ozadjem. Ni ti treba dodati svoje fotografije: shrani jo in jo v Instagramu izberi iz galerije.':'Prosojna nalepka brez ozadja. Dodaš jo čez svojo fotografijo v zgodbi.';
@@ -2064,7 +2228,7 @@ function openProgressReport(today,mode){
   const ttl=sh?'Deli v svet':'Kako mi gre';
   const ov=h('div',{class:'rp-ov',role:'dialog','aria-label':ttl,onclick:e=>{if(e.target===ov)close()}},
     h('div',{class:'rp-in'},h('h2',{text:ttl}),
-      sh?bseg:null,sh?note:null,
+      gseg,sh?bseg:null,sh?note:null,
       sseg,seg,img,sh?share:dl,how,
       h('button',{class:'btn alt',type:'button',onclick:()=>close()},'Zapri')));
   const close=()=>{seq++;ov.remove();if(url)URL.revokeObjectURL(url)};
@@ -2687,7 +2851,7 @@ function confirmPop(label,title,text,okLabel,onOk,danger){
   const ok=h('button',{class:danger?'btn danger':'btn',type:'button',onclick:()=>{ov.remove();onOk()}},okLabel);
   card.insertBefore(ok,close);close.textContent='Prekliči';
 }
-const APP_VER='30. 11. 2026';
+const APP_VER='1. 12. 2026';
 function exportData(){
   try{
     const blob=new Blob([JSON.stringify({izvoz:new Date().toISOString(),aplikacija:'Train & Ride',podatki:ST},null,2)],{type:'application/json'});
