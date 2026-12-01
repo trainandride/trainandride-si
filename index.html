@@ -262,6 +262,24 @@ footer{border-top:1px solid var(--line);padding:32px 0 calc(32px + env(safe-area
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 footer a{color:var(--muted)}
 
+/* Mobile: meni + cenik v oknu */
+.burger{display:none;width:44px;height:44px;margin-left:6px;border-radius:50%;border:1px solid var(--line);background:rgba(15,31,23,.5);cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--fg)}
+.offer-more{display:none;margin-top:18px;width:100%}
+.menu{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:96px 24px 32px;background:#0F1F17;color:var(--fg);overflow:auto}
+.menu[open]{display:flex;flex-direction:column;gap:28px;animation:sheetIn .2s ease}
+.menu::backdrop{background:#0F1F17}
+.menu nav{display:grid;gap:4px}
+.menu nav a{font-family:var(--font-head);font-stretch:80%;font-weight:900;text-transform:uppercase;text-decoration:none;color:var(--fg);font-size:clamp(34px,10vw,48px);line-height:1.15;padding:10px 0;border-bottom:1px solid var(--line)}
+.menu nav a:active{color:var(--accent)}
+.menu .btn{margin-top:auto;justify-content:center}
+@media (max-width:860px){.burger{display:inline-flex}}
+@media (max-width:480px){.nav .btn{display:none}}
+@media (max-width:700px){
+  .offer .card:not(.feat){display:none}
+  .offer-more{display:flex;justify-content:center}
+}
+@media (min-width:861px){.menu,.menu[open]{display:none}}
 /* Mobile sticky CTA */
 .sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:none;transform:translateY(140%);transition:transform .3s}
 .sticky.show{transform:none}
@@ -293,6 +311,7 @@ footer a{color:var(--muted)}
       <a href="#aplikacije">Aplikacije</a>
       <a href="#kontakt">Kontakt</a>
       <a class="btn btn-primary" href="#kontakt">Rezerviraj</a>
+      <button type="button" class="burger" id="burger" aria-label="Meni" aria-haspopup="dialog"><span></span><span></span><span></span></button>
     </nav>
   </div>
 </header>
@@ -390,6 +409,7 @@ footer a{color:var(--muted)}
           <div class="inc"><svg aria-hidden="true"><use href="#i-check"/></svg>Motivacija in oddaljena podpora</div>
         </article>
       </div>
+      <button type="button" class="btn btn-ghost offer-more" id="cenik-open" aria-haspopup="dialog">Poglej celoten cenik</button>
     </div>
   </section>
 
@@ -592,6 +612,35 @@ footer a{color:var(--muted)}
   </div>
 </footer>
 
+<dialog class="menu" id="menu-dlg" aria-label="Meni">
+  <button type="button" class="sheet-x" aria-label="Zapri meni" data-close>×</button>
+  <nav aria-label="Mobilna navigacija">
+    <a href="#treningi">MTB treningi</a>
+    <a href="#moc">Trening moči</a>
+    <a href="#o-meni">O meni</a>
+    <a href="#aplikacije">Aplikacije</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="btn btn-primary" href="https://wa.me/38631824979?text=Hej%20Teja%2C%20zanima%20me%20MTB%20trening." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Piši mi na WhatsApp</a>
+</dialog>
+
+<dialog class="sheet" id="cenik-dlg" aria-labelledby="cenik-t">
+  <button type="button" class="sheet-x" aria-label="Zapri" data-close>×</button>
+  <span class="eyebrow">MTB treningi · na trailu</span>
+  <h3 id="cenik-t">Cenik</h3>
+  <div class="mp-col">
+    <ul>
+      <li><span><b>Skupinski MTB skills trening</b><small>4 treningi · 1,5 h · 3–5 oseb · aplikacija vključena</small></span><span class="pr">120 €<small>/ mesec</small></span></li>
+      <li><span><b>Individualni trening 1:1</b><small>Samo ti in trenerka · aplikacija za 1 mesec</small></span><span class="pr">45 €<small>/ ura</small></span></li>
+      <li><span><b>Semi-privat trening</b><small>2 osebi · aplikacija za 1 mesec</small></span><span class="pr">30 €<small>/ osebo / ura</small></span></li>
+      <li><span><b>Dnevni skill tečaj</b><small>2,5–3 ure · aplikacija za 1 mesec</small></span><span class="pr">80 €<small>/ osebo</small></span></li>
+      <li><span><b>Vodene MTB ture</b><small>2–3 ure vožnje</small></span><span class="pr">30 €<small>/ osebo</small></span></li>
+      <li><span><b>Trening preko aplikacije</b><small>Na daljavo, v svojem tempu</small></span><span class="pr">30 €<small>/ mesec</small></span></li>
+    </ul>
+  </div>
+  <a class="btn btn-primary" style="margin-top:20px" href="https://wa.me/38631824979?text=Hej%20Teja%2C%20zanima%20me%20MTB%20trening." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Piši mi na WhatsApp</a>
+</dialog>
+
 <div class="sticky" id="sticky"><a class="btn btn-primary" href="https://wa.me/38631824979?text=Hej%20Teja%2C%20zanima%20me%20MTB%20trening." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Piši mi na WhatsApp</a></div>
 
 <script>
@@ -611,6 +660,11 @@ footer a{color:var(--muted)}
   var dlg=document.getElementById('moc-dlg');
   document.getElementById('moc-open').addEventListener('click',function(){dlg.showModal()});
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.hasAttribute('data-close'))dlg.close()});
+  var cd=document.getElementById('cenik-dlg'),md=document.getElementById('menu-dlg');
+  document.getElementById('cenik-open').addEventListener('click',function(){cd.showModal()});
+  cd.addEventListener('click',function(e){if(e.target===cd||e.target.hasAttribute('data-close'))cd.close()});
+  document.getElementById('burger').addEventListener('click',function(){md.showModal()});
+  md.addEventListener('click',function(e){if(e.target===md||e.target.hasAttribute('data-close')||e.target.closest('a'))md.close()});
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
