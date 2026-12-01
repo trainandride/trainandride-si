@@ -70,9 +70,13 @@ p{margin:0}
 .hero h1{max-width:11ch}
 @media (max-width:700px){
   .hero picture img{object-position:50% 18%}
-  .hero::after{background:linear-gradient(180deg,rgba(15,31,23,.6) 0%,rgba(15,31,23,0) 18%,rgba(15,31,23,.2) 34%,rgba(15,31,23,.88) 52%,#0F1F17 78%)}
+  .hero{--ph:min(62svh,560px);align-items:flex-start;background:#0F1F17}
+  .hero picture{inset:0 0 auto 0;height:var(--ph)}
+  .hero picture img{height:var(--ph);object-position:58% 22%}
+  .hero::after{inset:0 0 auto 0;height:var(--ph);background:linear-gradient(180deg,rgba(15,31,23,.55) 0%,rgba(15,31,23,0) 22%,rgba(15,31,23,0) 55%,#0F1F17 100%)}
 }
 .hero .wrap{position:relative;z-index:1;width:100%;padding-top:calc(72px + 40px + env(safe-area-inset-top));padding-bottom:clamp(48px,9vh,96px)}
+@media (max-width:700px){.hero .wrap{padding-top:calc(var(--ph) - 70px)}}
 .hero h1{font-size:clamp(46px,9vw,112px);line-height:1.08;max-width:12ch;margin:22px 0 22px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 @media (max-width:389px){.hero h1{font-size:calc((100vw - 40px)/8.3)}}
