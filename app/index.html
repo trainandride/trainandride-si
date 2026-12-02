@@ -2461,7 +2461,7 @@ function viewGoal(today){
       h('div',{class:'tasks'},
         h('div',{class:'task'+(homeOk?' ok':'')},h('span',{class:'tn',text:homeOk?'✓':'1'}),h('div',{style:'display:flex;flex-direction:column;gap:8px;align-items:flex-start'},h('b',{text:'Dodaj ikono na začetni zaslon'}),h('span',{class:'small muted',text:'Aplikacija se odpre z enim tapom.'}),homeOk?null:h('button',{class:'btn sm',type:'button',onclick:showShortcut},'Pokaži kako'))),
         h('div',{class:'task'+(rulesOk?' ok':'')},h('span',{class:'tn',text:rulesOk?'✓':'2'}),h('div',{style:'display:flex;flex-direction:column;gap:8px;align-items:flex-start'},h('b',{text:'Preberi pravila skupine'}),h('span',{class:'small muted',text:'Traja pol minute.'}),h('button',{class:'btn sm'+(rulesOk?' ghost':''),type:'button',onclick:showRules},rulesOk?'Preberi še enkrat':'Preberi pravila'))),
-        h('div',{class:'task'},h('span',{class:'tn',text:'3'}),h('div',{style:'display:flex;flex-direction:column;gap:4px'},h('b',{text:'Postavi svoj cilj'}),h('span',{class:'small muted',text:'Izpolni obrazec spodaj. Obvezni so samo cilj, kaj naredim, dnevi in minimalna različica.'}))))));
+        h('div',{class:'task'},h('span',{class:'tn',text:'3'}),h('div',{style:'display:flex;flex-direction:column;gap:4px'},h('b',{text:'Postavi svoj cilj'}),h('span',{class:'small muted',text:'Izpolni obrazec spodaj. Obvezni so cilj, rezultat, kaj naredim, dnevi in minimalna različica.'}))))));
   }
   const f=ui.form||(ui.form={
     name:ST.name||'',cilj:p?p.cilj||'':'',rez:p?p.rez||'':'',area:p?p.area||'':'',perWeek:p?p.perWeek||0:0,kdaj:p?p.kdaj:'',kje:p?p.kje:'',kaj:p?p.kaj:'',min:p?p.min:'',identity:p?p.identity:'',anchor:p?p.anchor:'',ifthen:p?p.ifthen:'',reward:p?p.reward:'',why:p?p.why||'':'',
@@ -2504,7 +2504,7 @@ function viewGoal(today){
       f._ex=ex.k;Object.assign(f,{area:AREA_OF_EX[ex.k]||'',cilj:ex.cilj,rez:ex.rez||'',perWeek:ex.perWeek,planned:ex.planned.slice(),kdaj:ex.kdaj,kje:ex.kje,kaj:ex.kaj,min:ex.min,identity:ex.identity,anchor:ex.anchor,ifthen:ex.ifthen,reward:ex.reward,why:''});render();
     }},ex.k)))));
   form.append(sec('1','Cilj *',field('f-cilj','Cilj','Cilj je majhen korak, ki ga lahko ponoviš vsak teden, ne rezultat. Primer: »Vadim wheelie 2× na teden«, ne »Naučim se wheelie 15 m«. Rezultat zapiši v naslednje polje.',{maxlength:'200'},null,true)));
-  form.append(sec('','Rezultat, h kateremu stremim (neobvezno)',field('f-rez','Rezultat, h kateremu stremim','Rezultat je to, kar želiš doseči na dolgi rok. Ne moreš ga »opraviti« vsak teden, zato ga zapiši tukaj, cilj zgoraj pa naj bo korak, ki te vanj pripelje. Npr. wheelie z eMTB vsaj 15 m.',{maxlength:'200'},null,true)));
+  form.append(sec('','Rezultat, h kateremu stremim *',field('f-rez','Rezultat, h kateremu stremim','Razmisli, kaj želiš na koncu doseči. Rezultata ne moreš »opraviti« vsak teden, zato ga zapiši tukaj, cilj zgoraj pa naj bo majhen korak, ki te vanj pripelje. Npr. wheelie z eMTB vsaj 15 m.',{maxlength:'200'},null,true)));
   form.append(sec('2','Kako ga izvajam',
     h('div',{class:'three'},
       field('f-kaj','Kaj naredim *','npr. 30 minut vaj za moč',{maxlength:'200'}),
@@ -2539,7 +2539,7 @@ function viewGoal(today){
   optDet.addEventListener('toggle',()=>{f._optOpen=optDet.open});
   form.append(optDet);
   form.append(msg,h('button',{class:'btn',type:'button',onclick:()=>{
-    const need=[...(isFirst?[['name','Ime']]:[]),['cilj','Cilj'],['kaj','Kaj naredim'],['min','Minimalna različica']].filter(([k])=>!(f[k]||'').trim());
+    const need=[...(isFirst?[['name','Ime']]:[]),['cilj','Cilj'],['rez','Rezultat, h kateremu stremim'],['kaj','Kaj naredim'],['min','Minimalna različica']].filter(([k])=>!(f[k]||'').trim());
     if(need.length){msg.textContent='Dopolni: '+need.map(x=>x[1]).join(', ')+'.';return}
     if(!f.perWeek&&!f.planned.length){msg.textContent='Izberi vsaj en dan v tednu ali število izvedb na teden.';return}
     if(!validDate(f.start)){msg.textContent='Izberi veljaven datum začetka.';return}
