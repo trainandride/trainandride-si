@@ -25,7 +25,7 @@
 :root{
   --bg:#FFFFFF; --surface:#ffffff; --surface-2:#F4F6F1; --fg:#1C1C1E; --muted:#3F4C3D; --line:#E6E9E2;
   --primary:#177A4C; --on-primary:#ffffff; --ring:#1E8E5A; --accent:#B5532F; --accent-t:#FBE6DC;
-  --done:#177A4C; --done-t:#DDF2E5; --min:#8A5A00; --min-t:#FBEBC8; --rest:#3F6590; --rest-t:#DFE8F4; --miss:#B13E2A; --miss-t:#F8E0D9;
+  --done:#177A4C; --done-t:#DDF2E5; --min:#8A5A00; --min-t:#FBEBC8; --rest:#3F6590; --rest-t:#DFE8F4; --miss:#B13E2A; --miss-t:#F8E0D9; --alt:#5B45B8; --alt-t:#E9E3F8;
   --on-status:#ffffff; --ring-track:#D8F0E2; --tabbg:rgba(255,255,255,.97); --tabline:#E6E9E2; color-scheme:light;
   --snow:rgba(60,140,180,.55);
   --font-head:Inter,-apple-system,'Segoe UI',system-ui,sans-serif;
@@ -35,7 +35,7 @@
 :root[data-theme="dark"]{
   --bg:#070B09; --surface:#222F28; --surface-2:#2D3D34; --fg:#EEF2EE; --muted:#A3B1A8; --line:#3A4D42;
   --primary:#46B886; --on-primary:#062014; --ring:#46B886; --ring-track:#24402F; --accent:#FF8A66; --accent-t:#3A2A24;
-  --done:#4CC48A; --done-t:#1C4A36; --min:#E8B04A; --min-t:#4A3B17; --rest:#8FA8C8; --rest-t:#26384D; --miss:#EF7B6C; --miss-t:#4D2723;
+  --done:#4CC48A; --done-t:#1C4A36; --min:#E8B04A; --min-t:#4A3B17; --rest:#8FA8C8; --rest-t:#26384D; --miss:#EF7B6C; --miss-t:#4D2723; --alt:#B2A5F2; --alt-t:#2F2755;
   --on-status:#08150E; --tabbg:rgba(7,11,9,.96); --tabline:#3A4D42; color-scheme:dark;
   --snow:rgba(230,245,255,.38);
 }
@@ -93,7 +93,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .choice[aria-pressed="true"]{box-shadow:inset 0 0 0 2px currentColor}
 .choice{transition:background .2s}
 .choice.c-done[aria-pressed="true"]{background:var(--done-t)} .choice.c-min[aria-pressed="true"]{background:var(--min-t)}
-.choice.c-rest[aria-pressed="true"]{background:var(--rest-t)} .choice.c-miss[aria-pressed="true"]{background:var(--miss-t)}
+.choice.c-rest[aria-pressed="true"]{background:var(--rest-t)} .choice.c-miss[aria-pressed="true"]{background:var(--miss-t)} .choice.c-alt[aria-pressed="true"]{background:var(--alt-t)}
+.choice.c-alt{color:var(--alt);grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:64px}
+.choice.c-alt .alt-tx{display:flex;flex-direction:column;gap:3px}
+.choice.c-alt .sub{text-transform:none;letter-spacing:0;font-weight:600;font-size:12px;opacity:.9}
+.choice.c-alt.wig{animation:altwig .8s ease-out .5s both}
+.choice.c-alt.wig .alt-p{stroke-dasharray:1;stroke-dashoffset:1;animation:altdraw .9s ease-out .8s forwards}
+@keyframes altwig{0%,100%{transform:none}20%{transform:rotate(-2deg) scale(1.02)}45%{transform:rotate(2deg) scale(1.03)}70%{transform:rotate(-1deg)}}
+@keyframes altdraw{to{stroke-dashoffset:0}}
 .choice:disabled{opacity:.5;cursor:not-allowed}
 .feedback{font-size:15px;font-weight:500}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -114,7 +121,7 @@ button.cell:hover{border-color:var(--primary)}
 .cell .pl{width:5px;height:5px;border-radius:50%;background:var(--line)}
 .cell.planned .pl{background:var(--primary)}
 .cell.today{border:2px solid var(--primary)}
-.cell.s-done .g{color:var(--done)} .cell.s-min .g{color:var(--min)} .cell.s-rest .g{color:var(--rest)} .cell.s-miss .g{color:var(--miss)}
+.cell.s-done .g{color:var(--done)} .cell.s-min .g{color:var(--min)} .cell.s-rest .g{color:var(--rest)} .cell.s-miss .g{color:var(--miss)} .cell.s-alt .g{color:var(--alt)}
 .cell.s-missed .g{color:var(--miss);opacity:.45}
 .cell.s-pending .g::before{content:"";width:18px;height:18px;border-radius:50%;border:2px dashed var(--muted)}
 .cell.s-off .g::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
@@ -201,6 +208,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-align:c
 .cal .d.s-done{background:var(--done-t);color:var(--done);border-color:var(--done)}
 .cal .d.s-min{background:var(--min-t);color:var(--min);border-color:var(--min)}
 .cal .d.s-rest{background:var(--rest-t);color:var(--rest);border-color:var(--rest)}
+.cal .d.s-alt{background:var(--alt-t);color:var(--alt);border-color:var(--alt)}
 .cal .d.s-miss,.cal .d.s-missed{background:var(--miss-t);color:var(--miss);border-color:var(--miss)}
 .cal .d.s-missed{border-style:dashed}
 .cal .d.s-pending{background:var(--surface);border:2px dashed var(--muted);color:var(--fg)}
@@ -352,6 +360,19 @@ textarea{resize:vertical;min-height:84px}
 .ov-cat .ri-meh{left:50%;margin-left:-26px;top:4px;font-size:20px;animation:riz3 3.8s ease-out 1.2s 1 both}
 @keyframes riz3{0%{opacity:0;transform:translateY(10px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 
+/* zasilni plan: veverica */
+.ov-squirrel .ri{animation:ri-alt 4.2s cubic-bezier(.3,.6,.3,1) both;transform-origin:50% 90%}
+@keyframes ri-alt{0%{transform:translate(-340px,0) rotate(0)}26%{transform:translate(-118px,0) rotate(0)}32%{transform:translate(-118px,0) rotate(-7deg)}52%{transform:translate(-30px,-62px) rotate(-12deg)}68%{transform:translate(34px,-16px) rotate(6deg)}76%{transform:translate(34px,0) rotate(0)}84%{transform:translate(34px,0) rotate(0)}100%{transform:translate(460px,0) rotate(0)}}
+.alt-rock{position:absolute;bottom:10px;left:50%;margin-left:-44px;width:38px;height:28px;border-radius:55% 50% 8px 8px;background:var(--muted);opacity:0;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18);animation:altrock 4.2s ease-out both}
+@keyframes altrock{0%,10%{opacity:0;transform:scale(.3)}18%{opacity:1;transform:scale(1.15)}24%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.alt-path{position:absolute;left:50%;bottom:8px;width:260px;margin-left:-146px;height:120px;opacity:0;animation:altline 4.2s ease-out both}
+@keyframes altline{0%,22%{opacity:0}30%{opacity:.9}78%{opacity:.9}92%,100%{opacity:0}}
+.alt-tag{position:absolute;left:50%;top:6px;transform:translateX(-50%);background:var(--alt-t);color:var(--alt);border:1.5px solid var(--alt);font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;white-space:nowrap;opacity:0;animation:alttag 4.2s ease-out both}
+@keyframes alttag{0%,48%{opacity:0;transform:translate(-50%,10px) scale(.8)}56%{opacity:1;transform:translate(-50%,0) scale(1.06)}62%{transform:translate(-50%,0) scale(1)}86%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
+.alt-sp{position:absolute;left:50%;bottom:34px;width:8px;height:8px;margin-left:30px;border-radius:50%;background:var(--alt);opacity:0;animation:altsp .8s ease-out both}
+@keyframes altsp{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.alt-rock,.alt-path,.alt-sp{display:none!important}.alt-tag{animation:none!important;opacity:1!important;transform:translateX(-50%)!important}.choice.c-alt.wig,.choice.c-alt.wig .alt-p{animation:none!important;stroke-dashoffset:0!important}}
+
 .ov-trio{display:flex!important;align-items:flex-end;justify-content:center}
 .trio-row{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;padding-bottom:4px}
 .rider-ov .ri.tri{position:static;height:74px;width:auto;margin:0;animation:ri-tri 4.4s cubic-bezier(.3,.6,.3,1) both}
@@ -389,7 +410,7 @@ textarea[hidden]{display:none}
 @keyframes popfade{from{opacity:0}to{opacity:1}}
 @keyframes popup{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 @keyframes smin{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
-.choice.c-done{background:var(--done-t)}.choice.c-min{background:var(--min-t)}.choice.c-rest{background:var(--rest-t)}.choice.c-miss{background:var(--miss-t)}
+.choice.c-done{background:var(--done-t)}.choice.c-min{background:var(--min-t)}.choice.c-rest{background:var(--rest-t)}.choice.c-miss{background:var(--miss-t)}.choice.c-alt{background:var(--alt-t)}
 .choice[aria-pressed="false"]{box-shadow:inset 0 0 0 1px currentColor}
 .choice[aria-pressed="true"]{box-shadow:inset 0 0 0 3px currentColor}
 .pop-ov.mid{align-items:center}
@@ -521,7 +542,7 @@ const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
 const diffDays=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const wd=s=>(parse(s).getDay()+6)%7;
 const weekStart=s=>addDays(s,-wd(s));
-const isGood=s=>s==='done'||s==='min';
+const isGood=s=>s==='done'||s==='min'||s==='alt';
 const isBad=s=>s==='miss'||s==='missed';
 const GROUP_START='2026-12-01';
 
@@ -734,7 +755,7 @@ function noteInsight(G,today){
     const t=norm(G.notes[d]);if(!t) return;
     const st=dayState(G,d,today);
     if(st==='done') wins.push({d,t,raw:G.notes[d]});
-    else if(st==='min'||st==='miss'||st==='missed'||st==='rest') obs.push({d,t,raw:G.notes[d]});
+    else if(st==='min'||st==='alt'||st==='miss'||st==='missed'||st==='rest') obs.push({d,t,raw:G.notes[d]});
   });
   let win=null;
   if(wins.length){
@@ -767,20 +788,22 @@ const LKEY='tr-local-at',UKEY='tr-sync-uid';
 const DAYS=['P','T','S','Č','P','S','N'];
 const DAYS_LONG=['ponedeljek','torek','sreda','četrtek','petek','sobota','nedelja'];
 const MONTHS=['januar','februar','marec','april','maj','junij','julij','avgust','september','oktober','november','december'];
-const STATE_LABEL={done:'opravljeno',min:'minimalna različica',rest:'počitek',miss:'ni izvedeno',missed:'brez vnosa',pending:'čaka na vnos',off:'prost dan',future:'',pre:''};
-const MARK={done:'✅',min:'🟡',rest:'⏸',miss:'❌',missed:'❌'};
+const STATE_LABEL={done:'opravljeno',min:'minimalna različica',rest:'počitek',miss:'ni izvedeno',alt:'zasilni plan',missed:'brez vnosa',pending:'čaka na vnos',off:'prost dan',future:'',pre:''};
+const MARK={done:'✅',min:'🟡',rest:'⏸',miss:'❌',alt:'🟣',missed:'❌'};
 const ICON={
   done:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M7.4 12.6l3.1 3.1 6.1-6.6" fill="none" stroke="var(--on-status)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   min:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 2.6a9.4 9.4 0 0 1 0 18.8z" fill="currentColor"/></svg>',
   rest:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9.6 8.6v6.8M14.4 8.6v6.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
-  miss:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+  miss:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  alt:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="alt-p" pathLength="1" d="M7.6 16.4v-4.2a3.6 3.6 0 0 1 3.6-3.6h5.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6.1l2.7 2.5L14 11.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 ICON.missed=ICON.miss;
 const ICON0={
   done:ICON.done,
   min:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 5a7 7 0 0 1 0 14z" fill="var(--on-status)"/></svg>',
   rest:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M9.5 7.5v9M14.5 7.5v9" stroke="var(--on-status)" stroke-width="2.4" stroke-linecap="round"/></svg>',
-  miss:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--on-status)" stroke-width="2.4" stroke-linecap="round"/></svg>'
+  miss:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--on-status)" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  alt:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path pathLength="1" d="M7.6 16.4v-4.2a3.6 3.6 0 0 1 3.6-3.6h5.2" fill="none" stroke="var(--on-status)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6.1l2.7 2.5L14 11.1" fill="none" stroke="var(--on-status)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 
 const QUOTES=[
@@ -821,7 +844,7 @@ const TIPS=[
  {l:1,t:'Pripravi pripomočke vnaprej',x:'Kar je na očeh, se zgodi. Opremo, ki jo potrebuješ, pripravi vnaprej na vidno mesto.',a:'Še danes zvečer pripravi opremo za jutri.'},
  {l:3,t:'Pravilo dveh minut',x:'Vsaka navada se začne z različico, ki traja manj kot dve minuti. Ne gre za rezultat, ampak za to, da se pokažeš.',a:'Zapiši dvominutno različico svojega cilja in jo naredi.'},
  {l:3,t:'Odstrani trenje',x:'Vsaka majhna ovira (iskanje opreme, preoblačenje, nejasen načrt) zmanjša možnost, da se sploh začne.',a:'Poišči eno oviro, ki te upočasnjuje, in jo danes odstrani.'},
- {l:3,t:'Minimalna različica je dovoljena',x:'Na slab dan naredi manj, ne nič. Pomembno je, da veriga ostane živa.',a:'Če ti danes ne gre, izberi minimalno različico in jo označi z delno obarvanim krogom.'},
+ {l:3,t:'Minimalna različica je dovoljena',x:'Na slab dan naredi manj, ne nič. Pomembno je, da veriga ostane živa.',a:'Če ti danes ne gre, izberi minimalno različico in jo označi z delno obarvanim krogom. Če te ovira ustavi povsem, izberi Zasilni plan: drugo dejavnost, ki še vedno služi cilju.'},
  {l:2,t:'Poveži z nečim prijetnim',x:'Navada je lažja, če se ob njej zgodi nekaj, kar ti je všeč: glasba, podkast, topla pijača po koncu.',a:'Izberi eno prijetno stvar, ki jo dovoliš samo ob svoji navadi.'},
  {l:2,t:'Skupina te nosi',x:'Sharing is caring: samo s pomočjo skupnosti lažje rastemo. Navade, ki jih delimo z drugimi, ostanejo dlje.',a:'V ponedeljek v zavihku Napredek pošlji svoj check-in v skupino, tudi če je teden šel slabše.'},
  {l:4,t:'Označi takoj',x:'Kljukica na koncu je prva nagrada. Če jo odlašaš, izgubi učinek.',a:'Dan označi v aplikaciji takoj po izvedbi.'},
@@ -869,7 +892,7 @@ function validDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)}
 function cleanGoal(g,log){
   if(!g||typeof g!=='object'||!validDate(g.start)||!Array.isArray(g.planned)) return null;
   const L={};
-  if(log&&typeof log==='object') for(const k in log){const v=log[k];if(validDate(k)&&['done','min','rest','miss'].includes(v))L[k]=v}
+  if(log&&typeof log==='object') for(const k in log){const v=log[k];if(validDate(k)&&['done','min','rest','miss','alt'].includes(v))L[k]=v}
   const N={};
   if(g.notes&&typeof g.notes==='object') for(const k in g.notes){if(validDate(k)&&typeof g.notes[k]==='string'&&g.notes[k].trim()) N[k]=g.notes[k].slice(0,140)}
   return {
@@ -1051,7 +1074,8 @@ const FEEDBACK={
   done:'Bravo. Glas za osebo, ki jo gradiš.',
   min:'Minimalna različica šteje. Pokazati se je dovolj.',
   rest:'Počitek je del načrta. Jutri se vrni.',
-  miss:'Zgrešen dan je podatek, ne neuspeh. Jutri naredi vsaj minimalno različico.'
+  miss:'Zgrešen dan je podatek, ne neuspeh. Jutri naredi vsaj minimalno različico.',
+  alt:'Zasilni plan šteje. Ovira te ni ustavila, našla si drugo pot.'
 };
 
 const A2KEY='train-ride-zimske-navade-a2';
@@ -1180,30 +1204,37 @@ function catG(sc){
 }
 const CAT_SVG='<svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMax meet" focusable="false"><g transform="translate(0,190)"><line x1="0" y1="0" x2="340" y2="0" style="stroke:var(--line)" stroke-width="3" stroke-linecap="round"/>'+catG(1.3)+'</g></svg>';
 function riderEl(kind){
-  const k=kind==='badge'?'trio':kind==='chick'?'chick':kind==='sloth'?'sloth':kind==='cat'?'cat':'ring';
+  const k=kind==='badge'?'trio':kind==='chick'?'chick':kind==='sloth'?'sloth':kind==='cat'?'cat':kind==='squirrel'?'squirrel':'ring';
   if(k==='ring') return h('div',{class:'rider-ov ov-ring','aria-hidden':'true'},h('div',{class:'hf-ring-w',html:RING_SVG}));
   if(k==='trio') return h('div',{class:'rider-ov ov-trio','aria-hidden':'true'},h('div',{class:'trio-row'},['sloth','cat','chick'].map((n,i)=>h('img',{class:'ri tri',style:'animation-delay:'+(i*.14)+'s',src:'img/'+n+(themeNow()==='dark'?'-dark':'')+'.png?v=6',alt:'',draggable:'false'}))),[[8,18],[22,60],[38,8],[52,70],[66,14],[80,62],[92,22],[14,40],[74,40],[46,36]].map(([x,y],i)=>h('span',{class:'tsp',style:'left:'+x+'%;top:'+y+'%;animation-delay:'+(2.0+(i%5)*.12)+'s;color:var('+['--primary','--accent','--min','--rest','--primary'][i%5]+')',text:'✦'})));
   const kids=[h('img',{class:'ri',src:'img/'+k+(themeNow()==='dark'?'-dark':'')+'.png?v=6',alt:'',draggable:'false'})];
   if(k==='sloth') for(let n=0;n<4;n++) kids.push(h('span',{class:'ri-z',style:'animation-delay:'+(.3+n*.6)+'s',text:'z'+(n%2?' z':' z z')}));
   if(k==='cat') kids.push(h('span',{class:'ri-z ri-meh',text:'meh…'}));
+  if(k==='squirrel'){
+    kids.unshift(h('span',{class:'alt-rock'}));
+    kids.push(h('div',{class:'alt-path',html:'<svg viewBox="0 0 260 120" preserveAspectRatio="xMidYMax meet" focusable="false"><path d="M10 112 C50 112 70 30 130 30 C190 30 210 112 250 112" fill="none" stroke="var(--alt)" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 11"/></svg>'}));
+    kids.push(h('span',{class:'alt-tag',text:'Plan B ✓'}));
+    [[-52,-12],[44,-30],[-18,-48],[70,-6],[16,-60]].forEach(([x,y],n)=>kids.push(h('span',{class:'alt-sp',style:'--sx:'+x+'px;--sy:'+y+'px;animation-delay:'+(2.15+n*.07).toFixed(2)+'s'})));
+  }
   return h('div',{class:'rider-ov ov-'+k,'aria-hidden':'true'},kids);
 }
 function showNote(day){
   const cur=S.notes[day]||'';
-  const nt=h('textarea',{rows:'3',maxlength:'140','aria-label':'Opomba (ni obvezno)',placeholder:'Neobvezno'});
+  const isAlt=S.log[day]==='alt';
+  const nt=h('textarea',{rows:'3',maxlength:'140','aria-label':'Opomba (ni obvezno)',placeholder:isAlt?'npr. 30 minut hoje namesto vožnje':'Neobvezno'});
   nt.value=cur;
   const sv=h('button',{class:'btn',type:'button',disabled:true,onclick:()=>{setNote(day,nt.value);ov.remove();toast('Opomba je shranjena.')}},'Shrani');
   nt.addEventListener('input',()=>{sv.disabled=nt.value.trim()===cur.trim()});
   const ov=popOverlay(h('div',{class:'pop-in sci',style:'position:relative'},
     h('button',{class:'popx',type:'button','aria-label':'Zapri',html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',onclick:()=>ov.remove()}),
-    h('span',{class:'label',text:'Opomba'}),h('h2',{style:'padding-right:44px',text:'Kaj ti je pomagalo?'}),
-    h('p',{class:'small muted',style:'margin:0',text:'Kako se počutiš po izvedbi?'}),nt,sv));
+    h('span',{class:'label',text:'Opomba'}),h('h2',{style:'padding-right:44px',text:isAlt?'Kaj si naredila namesto tega?':'Kaj ti je pomagalo?'}),
+    h('p',{class:'small muted',style:'margin:0',text:isAlt?'Zapiši dejavnost, ki je nadomestila načrt. Ni obvezno.':'Kako se počutiš po izvedbi?'}),nt,sv));
   const rm=ov.remove.bind(ov);ov.remove=()=>{rm();if(ui.tab==='danes')render()};
   return ov;
 }
 function setDay(day,state){
   if(state==null) delete S.log[day]; else S.log[day]=state;
-  const cel=(state==='done'||state==='min'||state==='rest'||state==='miss')&&day===todayStr();
+  const cel=(state==='done'||state==='min'||state==='rest'||state==='miss'||state==='alt')&&day===todayStr();
   if(cel) ui.cel=state;
   save();ui.sheetDay=null;render();ui.cel=false;
   if(cel&&!(S.notes[day]||'').trim()){const d0=day;setTimeout(()=>{if(ui.tab==='danes'&&todayStr()===d0&&!document.querySelector('.pop-ov,.rp-ov')&&S.log[d0])showNote(d0)},2700)}
@@ -1666,10 +1697,12 @@ function viewToday(today){
 
   const planned=!p.perWeek&&p.planned.includes(wd(today));
   const choices=h('div',{class:'choices'});
-  [['done','Danes opravljeno'],['min','Minimalna različica'],['rest','Počitek ali pavza'],['miss','Danes ne']].forEach(([k,label])=>{
-    choices.append(h('button',{class:'choice c-'+k,type:'button',disabled:before,'aria-pressed':cur===k?'true':'false',onclick:()=>setDay(today,cur===k?null:k)},h('i',{html:(cur===k?ICON[k]:ICON0[k]),style:'display:contents'}),h('span',{text:label})));
+  [['done','Danes opravljeno'],['min','Minimalna različica'],['rest','Počitek ali pavza'],['miss','Danes ne'],['alt','Zasilni plan']].forEach(([k,label])=>{
+    const isA=k==='alt';
+    choices.append(h('button',{class:'choice c-'+k+(isA&&ui.cel==='alt'&&cur==='alt'?' wig':''),type:'button',disabled:before,'aria-pressed':cur===k?'true':'false',onclick:()=>setDay(today,cur===k?null:k)},h('i',{html:(cur===k?ICON[k]:ICON0[k]),style:'display:contents'}),isA?h('div',{class:'alt-tx'},h('span',{text:label}),h('span',{class:'sub',text:'Druga dejavnost, ki služi cilju'})):h('span',{text:label})));
   });
   const vn=[h('h2',{text:'Kako je šlo danes?'}),choices];
+  if((p.ifthen||'').trim()) vn.push(h('p',{class:'small muted alt-hint',text:'Tvoj zasilni plan: '+p.ifthen.trim()}));
   if(cur) vn.push(h('p',{class:'feedback',text:FEEDBACK[cur]}));
   else if(!before&&p.perWeek){const w0=weekSummary(S,weekStart(today),today);vn.push(h('p',{class:'small muted',text:'Ta teden: '+w0.good+' od '+p.perWeek+'. Dan ni vnaprej določen, vnesi, ko cilj narediš.'}))}
   else if(!before&&!planned) vn.push(h('p',{class:'small muted',text:'Danes ni v tvojem načrtu. Vnos je bonus in ne vpliva negativno na tvoj odstotek.'}));
@@ -1678,7 +1711,7 @@ function viewToday(today){
     vn.push(nn?h('div',{class:'field'},h('span',{class:'lb',text:'Opomba'}),h('p',{class:'small',style:'margin:0;border-left:3px solid var(--primary);padding-left:10px',text:nn}),h('button',{class:'btn ghost sm',type:'button',onclick:()=>showNote(today)},'Uredi opombo'))
       :h('button',{class:'btn ghost sm',type:'button',onclick:()=>showNote(today)},'Dodaj opombo'));
   }
-  out.push(h('section',{class:'card burst'},ui.cel?riderEl(ui.cel==='min'?'chick':ui.cel==='rest'?'sloth':ui.cel==='miss'?'cat':null):null,vn));
+  out.push(h('section',{class:'card burst'},ui.cel?riderEl(ui.cel==='min'?'chick':ui.cel==='rest'?'sloth':ui.cel==='miss'?'cat':ui.cel==='alt'?'squirrel':null):null,vn));
 
   { // vrstni red: izbira cilja, kartica z obročem, misel dneva, Kako je šlo danes, nato ostalo
     const pick=f=>{const i=out.findIndex(f);return i>=0?out.splice(i,1)[0]:null};
@@ -1769,7 +1802,7 @@ async function reportBlob(ws,today){
   const sub=wrap(c,String(p.kaj||'')+(p.kdaj?', '+p.kdaj:''),W-M-38-tx,2);sub.forEach((l,i)=>c.fillText(l,tx,cy+128+gl.length*48-6+i*34+34));
   /* dnevi */
   const dl=['P','T','S','Č','P','S','N'];const gx=M+38,gw=(W-2*M-76-6*14)/7,gy=cy+270;
-  const col={done:['#DDF2E5','#0F5E39'],min:['#FBEBC8','#7A4F00'],rest:['#DFE8F4','#2F4F78'],miss:['#F8E0D9','#8E2E19'],missed:['#F8E0D9','#8E2E19']};
+  const col={done:['#DDF2E5','#0F5E39'],min:['#FBEBC8','#7A4F00'],rest:['#DFE8F4','#2F4F78'],alt:['#E9E3F8','#4B3AA6'],miss:['#F8E0D9','#8E2E19'],missed:['#F8E0D9','#8E2E19']};
   sm.days.forEach((d,i)=>{
     const x=gx+i*(gw+14),cc=col[d.state];
     if(cc){c.fillStyle=cc[0];rr(x,gy,gw,118,24);c.fill()}else{c.fillStyle='#fff';rr(x,gy,gw,118,24);c.fill();c.setLineDash([8,8]);c.lineWidth=3;c.strokeStyle='#C7C7CC';c.stroke();c.setLineDash([])}
@@ -1778,13 +1811,14 @@ async function reportBlob(ws,today){
     if(d.state==='done'){c.strokeStyle=cc[1];c.beginPath();c.moveTo(ix-13,iy);c.lineTo(ix-3,iy+10);c.lineTo(ix+14,iy-10);c.stroke()}
     else if(d.state==='min'){c.strokeStyle=cc[1];c.lineWidth=5;c.beginPath();c.arc(ix,iy,15,0,Math.PI*2);c.stroke();c.fillStyle=cc[1];c.beginPath();c.moveTo(ix,iy-15);c.arc(ix,iy,15,-Math.PI/2,Math.PI/2);c.closePath();c.fill()}
     else if(d.state==='rest'){c.strokeStyle=cc[1];c.beginPath();c.moveTo(ix-6,iy-12);c.lineTo(ix-6,iy+12);c.moveTo(ix+6,iy-12);c.lineTo(ix+6,iy+12);c.stroke()}
+    else if(d.state==='alt'){c.strokeStyle=cc[1];c.beginPath();c.moveTo(ix-9,iy+9);c.lineTo(ix-9,iy-2);c.quadraticCurveTo(ix-9,iy-9,ix-2,iy-9);c.lineTo(ix+8,iy-9);c.stroke();c.beginPath();c.moveTo(ix+2,iy-16);c.lineTo(ix+9,iy-9);c.lineTo(ix+2,iy-2);c.stroke()}
     else if(cc){c.strokeStyle=cc[1];c.beginPath();c.moveTo(ix-11,iy-11);c.lineTo(ix+11,iy+11);c.moveTo(ix+11,iy-11);c.lineTo(ix-11,iy+11);c.stroke()}
     else{c.fillStyle='#C7C7CC';c.beginPath();c.arc(ix,iy,7,0,Math.PI*2);c.fill()}
   });
   c.textAlign='left';
-  const nMin=sm.days.filter(d=>d.state==='min').length,nRest=sm.days.filter(d=>d.state==='rest').length;
+  const nAlt=sm.days.filter(d=>d.state==='alt').length,nMin=sm.days.filter(d=>d.state==='min').length,nRest=sm.days.filter(d=>d.state==='rest').length;
   c.font=font(400,27);c.fillStyle='#636366';
-  const sumTxt='Izvedeno: '+sm.good+' od '+sm.target+' načrtovanih dni'+(nMin?' · od tega '+nMin+'× minimalna različica':'')+(nRest?' · '+nRest+'× počitek':'');
+  const sumTxt='Izvedeno: '+sm.good+' od '+sm.target+' načrtovanih dni'+(nMin?' · od tega '+nMin+'× minimalna različica':'')+(nAlt?' · '+nAlt+'× zasilni plan':'')+(nRest?' · '+nRest+'× počitek':'');
   wrap(c,sumTxt,W-2*M-76,2).forEach((l,i)=>c.fillText(l,gx,gy+118+42+i*34));
   /* odgovori */
   let y=cy+ch+26;
@@ -1919,11 +1953,12 @@ async function progressBlobMulti(kind,today){
   c.font=font(800,44);c.fillStyle='#1C1C1E';
   wrap(c,tg+' od '+tt+(isM?' dni z vnosom':' načrtovanih dni'),W-M-40-tx,2).forEach((l,i)=>c.fillText(l,tx,y+140+i*52));
   y+=250+24;
-  const col={done:['#DDF2E5','#0F5E39'],min:['#FBEBC8','#7A4F00'],rest:['#DFE8F4','#2F4F78'],miss:['#F8E0D9','#8E2E19'],missed:['#F8E0D9','#8E2E19']};
+  const col={done:['#DDF2E5','#0F5E39'],min:['#FBEBC8','#7A4F00'],rest:['#DFE8F4','#2F4F78'],alt:['#E9E3F8','#4B3AA6'],miss:['#F8E0D9','#8E2E19'],missed:['#F8E0D9','#8E2E19']};
   const mark=(st,ix,iy,cc)=>{c.lineWidth=5;c.lineCap='round';c.lineJoin='round';c.strokeStyle=cc;
     if(st==='done'){c.beginPath();c.moveTo(ix-10,iy);c.lineTo(ix-3,iy+8);c.lineTo(ix+11,iy-8);c.stroke()}
     else if(st==='min'){c.lineWidth=4;c.beginPath();c.arc(ix,iy,11,0,Math.PI*2);c.stroke();c.fillStyle=cc;c.beginPath();c.moveTo(ix,iy-11);c.arc(ix,iy,11,-Math.PI/2,Math.PI/2);c.closePath();c.fill()}
     else if(st==='rest'){c.beginPath();c.moveTo(ix-4,iy-9);c.lineTo(ix-4,iy+9);c.moveTo(ix+4,iy-9);c.lineTo(ix+4,iy+9);c.stroke()}
+    else if(st==='alt'){c.beginPath();c.moveTo(ix-9,iy+9);c.lineTo(ix-9,iy-2);c.quadraticCurveTo(ix-9,iy-9,ix-2,iy-9);c.lineTo(ix+8,iy-9);c.stroke();c.beginPath();c.moveTo(ix+2,iy-16);c.lineTo(ix+9,iy-9);c.lineTo(ix+2,iy-2);c.stroke()}
     else{c.beginPath();c.moveTo(ix-8,iy-8);c.lineTo(ix+8,iy+8);c.moveTo(ix+8,iy-8);c.lineTo(ix-8,iy+8);c.stroke()}};
   Gs.forEach((G,i)=>{
     const Pi=Ps[i];const pr=G.profile;
@@ -2015,11 +2050,12 @@ async function progressBlob(kind,today,gi){
   c.fillText(P.good+' od '+P.target+(P.kind==='week'?' načrtovanih dni':' dni z vnosom'),tx,y+ch-62);
   y+=ch+24;
   /* dnevi */
-  const col={done:['#DDF2E5','#0F5E39'],min:['#FBEBC8','#7A4F00'],rest:['#DFE8F4','#2F4F78'],miss:['#F8E0D9','#8E2E19'],missed:['#F8E0D9','#8E2E19']};
+  const col={done:['#DDF2E5','#0F5E39'],min:['#FBEBC8','#7A4F00'],rest:['#DFE8F4','#2F4F78'],alt:['#E9E3F8','#4B3AA6'],miss:['#F8E0D9','#8E2E19'],missed:['#F8E0D9','#8E2E19']};
   const mark=(st,ix,iy,cc)=>{c.lineWidth=6;c.lineCap='round';c.lineJoin='round';c.strokeStyle=cc;
     if(st==='done'){c.beginPath();c.moveTo(ix-11,iy);c.lineTo(ix-3,iy+9);c.lineTo(ix+12,iy-9);c.stroke()}
     else if(st==='min'){c.lineWidth=5;c.beginPath();c.arc(ix,iy,13,0,Math.PI*2);c.stroke();c.fillStyle=cc;c.beginPath();c.moveTo(ix,iy-13);c.arc(ix,iy,13,-Math.PI/2,Math.PI/2);c.closePath();c.fill()}
     else if(st==='rest'){c.beginPath();c.moveTo(ix-5,iy-10);c.lineTo(ix-5,iy+10);c.moveTo(ix+5,iy-10);c.lineTo(ix+5,iy+10);c.stroke()}
+    else if(st==='alt'){c.beginPath();c.moveTo(ix-9,iy+9);c.lineTo(ix-9,iy-2);c.quadraticCurveTo(ix-9,iy-9,ix-2,iy-9);c.lineTo(ix+8,iy-9);c.stroke();c.beginPath();c.moveTo(ix+2,iy-16);c.lineTo(ix+9,iy-9);c.lineTo(ix+2,iy-2);c.stroke()}
     else{c.beginPath();c.moveTo(ix-9,iy-9);c.lineTo(ix+9,iy+9);c.moveTo(ix+9,iy-9);c.lineTo(ix-9,iy+9);c.stroke()}};
   const cw=(W-2*M-6*12)/7;
   const tile=(x,yy,h,st,topTxt,sub)=>{
@@ -2085,7 +2121,7 @@ async function stickerBlob(type,kind,today,bg,gi){
     c.fillStyle='#F2C46B';c.beginPath();c.moveTo(860,200);c.lineTo(860,120);c.lineTo(930,146);c.lineTo(860,172);c.closePath();c.fill();c.beginPath();c.arc(860,200,13,0,Math.PI*2);c.fill();
   }
   const GREEN='#2FB67C',LIGHT='#8FD9B6',BLUE='#9BB8D9',FAINT='rgba(255,255,255,.28)';
-  const col=st=>st==='done'?GREEN:st==='min'?LIGHT:st==='rest'?BLUE:FAINT;
+  const col=st=>st==='done'?GREEN:st==='min'?LIGHT:st==='alt'?'#B7A9F0':st==='rest'?BLUE:FAINT;
   const A=0.96875,D=0.2412;
   const base=(top,F,L)=>top+((L==null?(A+D)*F:L)-(A+D)*F)/2+A*F;
   const ls=px=>{if(c.letterSpacing!==undefined)c.letterSpacing=px+'px'};
@@ -2120,7 +2156,7 @@ async function stickerBlob(type,kind,today,bg,gi){
         txt(fit(gname(Gs[i]),rowW,38,800),x0,base(y0,38),38,800,'#fff','left');
         const cy=y0+52+r;lastCy=cy;
         P.days.forEach((d,k)=>{const x=x0+r+k*(2*r+gap);c.fillStyle=col(d.state);c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=14;c.shadowOffsetY=4;c.beginPath();c.arc(x,cy,r,0,Math.PI*2);c.fill();shadowOff();
-          const mk=(d.state==='done'||d.state==='min')?'✓':d.state==='rest'?'·':'';if(mk)txt(mk,x,base(cy-r,46,2*r),46,900,'#fff','center',false)});
+          const mk=(d.state==='done'||d.state==='min'||d.state==='alt')?'✓':d.state==='rest'?'·':'';if(mk)txt(mk,x,base(cy-r,46,2*r),46,900,'#fff','center',false)});
         if(P.target){tg+=Math.min(P.good,P.target);tt+=P.target}
         y0+=170;
       });
@@ -2163,7 +2199,7 @@ async function stickerBlob(type,kind,today,bg,gi){
     P.days.forEach((d,i)=>{
       const x=x0+i*(2*r+gap),cy=rowTop+r;
       c.fillStyle=col(d.state);c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=18;c.shadowOffsetY=4;c.beginPath();c.arc(x,cy,r,0,Math.PI*2);c.fill();shadowOff();
-      const mk=(d.state==='done'||d.state==='min')?'✓':d.state==='rest'?'·':'';
+      const mk=(d.state==='done'||d.state==='min'||d.state==='alt')?'✓':d.state==='rest'?'·':'';
       if(mk)txt(mk,x,base(rowTop,60,110),60,900,'#fff','center',false);
       txt(DAYS[i],x,base(rowTop+122,34),34,700,'#fff');
     });
@@ -2368,7 +2404,8 @@ function viewProgress(today){
     h('span',{style:'color:var(--done)'},h('i',{style:'background:var(--done-t)'}),'dosežen'),
     h('span',{style:'color:var(--min)'},h('i',{style:'background:var(--min-t)'}),'minimalna'),
     h('span',{style:'color:var(--rest)'},h('i',{style:'background:var(--rest-t)'}),'počitek'),
-    h('span',{style:'color:var(--miss)'},h('i',{style:'background:var(--miss-t)'}),'ni izvedeno'));
+    h('span',{style:'color:var(--miss)'},h('i',{style:'background:var(--miss-t)'}),'ni izvedeno'),
+    h('span',{style:'color:var(--alt)'},h('i',{style:'background:var(--alt-t)'}),'zasilni plan'));
   if(pv==='month') out.push(h('section',{class:'card'},
     h('div',{class:'row'},h('h2',{text:MONTHS[vm.m].charAt(0).toUpperCase()+MONTHS[vm.m].slice(1)+' '+vm.y}),
       h('div',{class:'row'},h('button',{class:'iconbtn',type:'button','aria-label':'Prejšnji mesec',onclick:()=>{ui.month=vm.m===0?{y:vm.y-1,m:11}:{y:vm.y,m:vm.m-1};render()}},'‹'),
@@ -2720,7 +2757,7 @@ const LAWS_MORE=[
   src:'James Clear, Atomic Habits (2018). Okvir iz knjige. Povezovanje navade s prijetnim, na primer poslušanje zvočnih knjig med vadbo, je preučeval tudi Milkman s sodelavci (2014).'},
  {pts:[
   {h:'Zakaj je to tretji zakon',x:'Vedenje, ki zahteva manj truda, se ponavlja pogosteje. Če je navada prezahtevna, jo bomo na slab dan preprosto izpustili.',a:'Vprašaj se: kaj je najmanjša različica te navade, ki bi mi jo uspelo narediti tudi na najslabši dan?'},
-  {h:'Minimalna različica',x:'Cilj ni »naredi manj«, ampak »ostani v ritmu«. Dan z minimalno različico šteje, ker ohranja navado živo.',a:'Zapiši minimalno različico v obrazcu. Uporabi jo, ko ni časa, moči ali volje.'},
+  {h:'Minimalna različica',x:'Cilj ni »naredi manj«, ampak »ostani v ritmu«. Dan z minimalno različico šteje, ker ohranja navado živo.',a:'Zapiši minimalno različico v obrazcu. Uporabi jo, ko ni časa, moči ali volje. Ko pride ovira in načrta ne moreš izvesti, izberi Zasilni plan.'},
   {h:'Odstrani ovire',x:'Vsak korak med tabo in dejanjem je trenje. Manj korakov pomeni lažji začetek.',a:'Zmanjšaj število korakov: pripravljena oprema, bližnji kraj, vnaprej izbran čas.'}],
   src:'James Clear, Atomic Habits (2018). Okvir iz knjige. Spoznanje, da pogostost šteje več kot obseg, potrjujejo tudi raziskave o oblikovanju navad (Lally idr., 2010).'},
  {pts:[
@@ -2802,7 +2839,7 @@ function renderSheet(){
   const close=()=>{ui.sheetDay=null;renderSheet()};
   const back=h('div',{class:'sheet-back',onclick:e=>{if(e.target===back)close()}});
   const choices=h('div',{class:'choices'});
-  [['done','Opravljeno'],['min','Minimalna različica'],['rest','Počitek ali pavza'],['miss','Ni izvedeno']].forEach(([k,label])=>{
+  [['done','Opravljeno'],['min','Minimalna različica'],['rest','Počitek ali pavza'],['miss','Ni izvedeno'],['alt','Zasilni plan']].forEach(([k,label])=>{
     choices.append(h('button',{class:'choice c-'+k,type:'button','aria-pressed':cur===k?'true':'false',onclick:()=>setDay(day,k)},h('i',{html:ICON[k],style:'display:contents'}),h('span',{text:label})));
   });
   const nf=noteField(day);
