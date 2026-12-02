@@ -2504,7 +2504,7 @@ function viewGoal(today){
       f._ex=ex.k;Object.assign(f,{area:AREA_OF_EX[ex.k]||'',cilj:ex.cilj,rez:ex.rez||'',perWeek:ex.perWeek,planned:ex.planned.slice(),kdaj:ex.kdaj,kje:ex.kje,kaj:ex.kaj,min:ex.min,identity:ex.identity,anchor:ex.anchor,ifthen:ex.ifthen,reward:ex.reward,why:''});render();
     }},ex.k)))));
   form.append(sec('1','Cilj *',field('f-cilj','Cilj','Cilj je majhen korak, ki ga lahko ponoviš vsak teden, ne rezultat. Primer: »Vadim wheelie 2× na teden«, ne »Naučim se wheelie 15 m«. Končni rezultat tega cilja zapiši v spodnje polje.',{maxlength:'200'},null,true)));
-  form.append(sec('','Rezultat, h kateremu stremim *',field('f-rez','Rezultat, h kateremu stremim','Razmisli, kaj želiš na koncu doseči. Rezultata ne moreš »opraviti« vsak teden, zato ga zapiši tukaj, cilj zgoraj pa naj bo korak, ki te pripelje do končnega rezultata. Npr. wheelie z eMTB vsaj 15 m.',{maxlength:'200'},null,true)));
+  form.append(sec('','Rezultat, h kateremu stremim *',field('f-rez','Rezultat, h kateremu stremim','Razmisli, kaj želiš na koncu doseči. Rezultata ne moreš »opraviti« vsak teden, zato ga zapiši tukaj, cilj zgoraj pa naj bo korak, ki te pripelje do končnega rezultata. Npr. wheelie vsaj 15 m.',{maxlength:'200'},null,true)));
   form.append(sec('2','Kako ga izvajam',
     h('div',{class:'three'},
       field('f-kaj','Kaj naredim *','npr. 30 minut vaj za moč',{maxlength:'200'}),
