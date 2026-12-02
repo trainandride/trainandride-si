@@ -2938,11 +2938,12 @@ function openSettings(){
       sb&&sbUser&&ntOk()?h('div',{class:'set-row'},h('span',{},h('b',{text:'Obvestila na telefonu'}),h('small',{text:'Opomnik, če 2 dni ni vnosa'})),ntBtn):(sb&&sbUser?h('div',{class:'set-row'},h('span',{},h('b',{text:'Obvestila na telefonu'}),h('small',{text:'Na iPhonu najprej dodaj ikono na začetni zaslon (Bližnjica spodaj), nato jih vklopi.'}))):null),
       row('Pravila in navodila','Pravila skupine in kako uporabljam aplikacijo',()=>{close();showRules()}),
       row('Bližnjica na začetni zaslon','Ikona odpre aplikacijo z enim tapom',showShortcut),
-      row('Zasebnost','Kje so tvoji podatki in kdo jih vidi',()=>showInfo('Zasebnost','Tvoji podatki',h('p',{text:sb?'Podatki se shranjujejo v zaščiteni bazi v EU, vezani na tvoj e-naslov, da jih odpreš tudi na drugem telefonu. Teja vidi samo tvoj cilj in tedenske check-ine, dnevnih opomb ne bere.':'Podatki ostanejo samo v tvojem brskalniku. Teja in skupina vidita samo to, kar sama pošlješ v check-inu.'}))),
+      row('Zasebnost','Kje so tvoji podatki in kdo jih vidi',()=>showInfo('Zasebnost','Tvoji podatki',h('p',{text:sb?'Podatki se shranjujejo v zaščiteni bazi v EU, vezani na tvoj e-naslov, da jih odpreš tudi na drugem telefonu. Teja vidi samo tvoj cilj in tedenske check-ine, dnevnih opomb ne bere.':'Podatki ostanejo samo v tvojem brskalniku. Teja in skupina vidita samo to, kar sama pošlješ v check-inu.'}),h('a',{class:'btn alt',target:'_blank',rel:'noopener',href:'../zasebnost/'},'Celotna izjava o zasebnosti'))),
       h('div',{class:'set-sec',text:'Podatki'}),
       row('Prenesi moje podatke','Datoteka JSON s tvojimi cilji in vnosi',exportData),
       row('Začni znova','Izbriše vse cilje in vnose',()=>confirmPop('Začni znova','Izbrišem vse podatke?','Izbrisani bodo vsi cilji, vnosi in opombe na tej napravi. Tega ni mogoče razveljaviti.','Izbriši vse podatke',()=>{close();ST=emptyState();save();ui.gi=0;ui.adding=false;ui.form=null;ui.tab='cilj';render();toast('Podatki so izbrisani')},true)),
       sb&&sbUser?row('Odjava',sbUser.email||'',()=>confirmPop('Odjava','Se želiš odjaviti?','Podatki ostanejo shranjeni v tvojem računu. Ob naslednji prijavi z istim e-naslovom se naložijo.','Odjava',()=>sbSignOut())):null,
+      sb&&sbUser?row('Izbriši moj račun','Trajno izbriše račun in vse podatke na strežniku',()=>confirmPop('Izbris računa','Res izbrišem račun?','Izbrisani bodo tvoj račun, cilji, vnosi, check-ini in obvestila. Tega ni mogoče razveljaviti.','Izbriši račun',sbDeleteAccount,true)):null,
       row('O aplikaciji','Različica in stik',()=>showInfo('Train & Ride','O aplikaciji',h('p',{text:'Različica: '+APP_VER}),h('p',{class:'small muted',text:'Vprašanje ali težava? Piši Teji.'}),h('a',{class:'btn',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent('Hej Teja, ')},'Piši Teji na WhatsApp'))),
       h('button',{class:'btn alt',type:'button',onclick:close},'Zapri')));
   document.body.append(ov);histOverlay(ov,false);swipeClose(ov,ov.firstChild,close);drawTheme();drawRem();
@@ -2997,6 +2998,15 @@ function ntAuto(){
   const once=()=>{document.removeEventListener('click',once,true);ntSet(NT_ASKED,'1');ntEnable().catch(()=>{})};
   document.addEventListener('click',once,true);
 }
+async function sbDeleteAccount(){
+  try{
+    clearTimeout(pushT);await ntRemoveThis();
+    const r=await sb.rpc('delete_my_account');if(r&&r.error)throw r.error;
+  }catch(e){toast('Izbris ni uspel. Poskusi znova ali piši Teji.');return}
+  try{await sb.auth.signOut()}catch(e){}
+  try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY);localStorage.removeItem(UKEY)}catch(e){}
+  location.reload();
+}
 async function sbSignOut(){
   clearTimeout(pushT);await pushNow();await ntRemoveThis();
   try{await sb.auth.signOut()}catch(e){}
@@ -3036,7 +3046,7 @@ function showLogin(){
     box.replaceChildren(h('span',{class:'label',text:'Train & Ride'}),h('h1',{text:'Level up ❄️',style:'margin:6px 0 10px'}),
       h('p',{text:'Vpiši kodo skupine in svoj e-naslov. Na e-naslov ti pošljemo 6-mestno kodo za prijavo.'}),
       code,em,
-      h('label',{style:'display:flex;gap:10px;text-align:left;margin-top:12px;font-size:14px;align-items:flex-start'},cb,h('span',{text:'Soglašam, da Teja vidi moj cilj in tedenske check-ine. Dnevnih opomb ne bere.'})),
+      h('label',{style:'display:flex;gap:10px;text-align:left;margin-top:12px;font-size:14px;align-items:flex-start'},cb,h('span',{},'Soglašam, da Teja vidi moj cilj in tedenske check-ine. Dnevnih opomb ne bere. ',h('a',{href:'../zasebnost/',target:'_blank',rel:'noopener',text:'Izjava o zasebnosti'}))),
       msg,go);
   };
   const step2=()=>{
