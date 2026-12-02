@@ -718,7 +718,7 @@ const THEMES=[
  [/zunaj|narav|sprehod|gozd|\btek\b|kolo/,'gibanje zunaj']
 ];
 const OBST=[
- [/utrujen|brez energ|izcrpan/,'utrujenost','Ko te zmanjkuje energije, naredi samo minimalno različico. Pomembno je, da se pokažeš.'],
+ [/utrujen|brez energ|izcrpan/,'utrujenost','Ko ti zmanjkuje energije, naredi samo minimalno različico. Pomembno je, da se pokažeš.'],
  [/\bdez|mraz|sneg|vreme\b/,'vreme','Ko je vreme slabo, imej pripravljeno različico za doma: »Če dežuje, potem naredim 10 minut doma.«'],
  [/\bcas|zmanjk|nabito|natrp|hitim/,'pomanjkanje časa','Ko zmanjka časa, uporabi pravilo dveh minut: naredi samo začetek.'],
  [/bolec|bolan|bolezen|prehlad|\bboli/,'bolečina ali bolezen','Če te kaj boli ali te je ujela bolezen, izberi počitek brez krivde in se jutri vrni.'],
@@ -826,12 +826,12 @@ const TIPS=[
  {l:4,t:'Praznuj majhno',x:'Možgani se učijo iz občutka uspeha. Po izvedbi si reci »bravo« in občuti, da držiš besedo sebi.',a:'Po današnji izvedbi si zavestno privošči pol minute ponosa.'},
  {l:4,t:'Poglej nazaj',x:'Napredek je pogosto težko opaziti sproti. V pregledu tednov in meseca je viden.',a:'Odpri Napredek in preglej zadnja dva tedna.'},
  {l:0,t:'Glasuj za identiteto',x:'Vsaka izvedba je glas za osebo, ki jo gradiš. Pomembneje od cilja je, kdo postajaš.',a:'Dopolni stavek: »Sem oseba, ki …« in ga vpiši v Moj cilj.'},
- {l:0,t:'Nikoli dvakrat zapored',x:'Enkrat zgrešiti je človeško. Dvakrat zaporedoma je začetek nove navade. Po zgrešenem dnevu je naslednji dan najpomembnejši.',a:'Če je včeraj zmanjkalo, naredi danes vsaj minimalno različico.'},
+ {l:0,t:'Nikoli dvakrat zapored',x:'Enkrat zgrešiti je človeško. Dvakrat zaporedoma je začetek nove navade. Po zgrešenem dnevu je naslednji dan najpomembnejši.',a:'Če včeraj ni šlo, naredi danes vsaj minimalno različico.'},
  {l:1,t:'Če–potem načrt',x:'Vnaprej odloči, kaj narediš, ko se pojavi ovira: »Če dežuje, potem naredim deset minut doma.«',a:'Zapiši eno pogosto oviro in rešitev v Moj cilj.'},
  {l:1,t:'Prostor odloča',x:'Okolje je močnejše od volje. Majhna sprememba v prostoru pogosto naredi več kot nova odločnost.',a:'Spremeni eno stvar v prostoru, da bo tvoja navada lažja.'},
  {l:3,t:'Ne povečuj prehitro',x:'Ko gre navada lahkotno, jo počasi povečaj. Če je težko, jo zmanjšaj.',a:'Če je teden potekal brez težav, ostani še en teden pri istem obsegu.'},
  {l:4,t:'Kaj mi je pomagalo?',x:'Vsak uspešen dan vsebuje namig: ura, kraj, oseba, razpoloženje. Ponovi tisto, kar deluje.',a:'Opazi, kaj ti je danes olajšalo izvedbo, in to ponovi jutri.'},
- {l:0,t:'Zgrešiš? Ni panike',x:'Zgrešen dan ne uniči navade. Pomembno je, kako hitro se vrneš.',a:'Če ti je včeraj ušlo, danes brez krivde naredi minimalno različico.'},
+ {l:0,t:'Zgrešiš? Ni panike',x:'Zgrešen dan ne uniči navade. Pomembno je, kako hitro se vrneš.',a:'Če ti včeraj ni uspelo, danes brez krivde naredi minimalno različico.'},
  {l:1,t:'Načrtuj teden',x:'Na začetku tedna določi, kateri dnevi so tvoji. S tem se ne spraševaš vsak dan znova.',a:'Preveri izbrane dni v Moj cilj in jih po potrebi popravi.'},
  {l:0,t:'Pavza ni neuspeh',x:'Bolezen, potovanje ali utrujenost se zgodijo. Dan označi kot počitek, da ostane jasno, da gre za pavzo.',a:'Če te danes ni, izberi počitek in se jutri vrni.'},
  {l:2,t:'Naredi si seznam skladb',x:'Glasba samo za tvojo navado ustvari povezavo: zasliši se prva skladba in telo že ve, kaj sledi.',a:'Sestavi kratek seznam skladb samo za svojo navado.'}
@@ -844,8 +844,8 @@ const LAWS=[
 ];
 const AREA_OF_EX={'Gibanje po občutku':'Gibanje','Gibanje fiksni dnevi':'Gibanje','Prehrana':'Prehrana','Trenutek zase':'Mir'};
 const EXAMPLES=[
- {k:'Gibanje po občutku',cilj:'Trening moči 2-krat na teden',rez:'Postati močnejši za kolesarsko sezono',perWeek:2,planned:[],kdaj:'2-krat na teden, dan izberem sproti',kje:'doma ali v fitnesu',kaj:'30 minut vaj za moč',min:'10 minut vaj z lastno težo',identity:'krepi moč za kolo',anchor:'po delu, preden se uležem na kavč',ifthen:'Če do srede še nisem vadil, potem vadim v četrtek ali petek.',reward:'topel čaj in ena skladba po izbiri'},
- {k:'Gibanje fiksni dnevi',cilj:'Trening moči 3-krat na teden',rez:'Postati močnejši za kolesarsko sezono',perWeek:0,planned:[0,2,4],kdaj:'ob ponedeljkih, sredah in petkih po službi',kje:'doma v dnevni sobi',kaj:'30 minut vaj za moč',min:'10 minut vaj z lastno težo',identity:'krepi moč za kolo',anchor:'po prihodu domov in preoblačenju',ifthen:'Če me zmanjkuje energije, potem naredim samo 10 minut.',reward:'topel čaj in ena skladba po izbiri'},
+ {k:'Gibanje po občutku',cilj:'Trening moči 2-krat na teden',rez:'Postati močnejša za kolesarsko sezono',perWeek:2,planned:[],kdaj:'2-krat na teden, dan izberem sproti',kje:'doma ali v fitnesu',kaj:'30 minut vaj za moč',min:'10 minut vaj z lastno težo',identity:'krepi moč za kolo',anchor:'po delu, preden se uležem na kavč',ifthen:'Če do srede še nisem vadila, potem vadim v četrtek ali petek.',reward:'topel čaj in ena skladba po izbiri'},
+ {k:'Gibanje fiksni dnevi',cilj:'Trening moči 3-krat na teden',rez:'Postati močnejša za kolesarsko sezono',perWeek:0,planned:[0,2,4],kdaj:'ob ponedeljkih, sredah in petkih po službi',kje:'doma v dnevni sobi',kaj:'30 minut vaj za moč',min:'10 minut vaj z lastno težo',identity:'krepi moč za kolo',anchor:'po prihodu domov in preoblačenju',ifthen:'Če mi zmanjkuje energije, potem naredim samo 10 minut.',reward:'topel čaj in ena skladba po izbiri'},
  {k:'Prehrana',cilj:'Jesti več zelenjave',perWeek:0,planned:[0,1,2,3,4,5,6],kdaj:'vsak dan pri kosilu',kje:'doma ali v službi',kaj:'poleg obroka pojem porcijo zelenjave',min:'pol porcije zelenjave ali sadje',identity:'skrbi za svoje telo',anchor:'ko sedem k mizi',ifthen:'Če nimam zelenjave, potem vzamem sadje.',reward:'ob koncu tedna si izberem nov recept'},
  {k:'Trenutek zase',cilj:'Imeti vsak dan malo miru',perWeek:0,planned:[0,1,2,3,4,5,6],kdaj:'vsak večer po večerji',kje:'na kavču brez telefona',kaj:'15 minut miru brez hitenja',min:'5 minut tišine',identity:'si vzame čas zase',anchor:'po pomivanju posode',ifthen:'Če je dan natrpan, potem naredim 5 minut.',reward:'topla pijača'}
 ];
@@ -1078,7 +1078,7 @@ function showShortcut(){
       h('div',{class:'chips',role:'group','aria-label':'Brskalnik'},A2BR.map(b=>h('button',{class:'chip',type:'button','aria-pressed':b.id===br.id?'true':'false',onclick:()=>{ui.a2Br=b.id;draw()}},b.t))),
       h('ol',{class:'steps'},br.steps.map(x=>h('li',{text:x}))),
       h('p',{class:'small muted',text:'Se je povezava odprla v WhatsAppu? Tapni ikono kompasa ali tri pike in izberi »Odpri v brskalniku«, nato sledi korakom zgoraj.'})];
-    if(br.ios) kids.push(h('div',{class:'banner warn'},h('b',{text:'Pomembno za iPhone'}),h('span',{text:'Ikona ima lahko ločen prostor za podatke od brskalnika. Po dodajanju ikone se v aplikaciji prijavi z istim emailom in podatki se naložijo.'})));
+    if(br.ios) kids.push(h('div',{class:'banner warn'},h('b',{text:'Pomembno za iPhone'}),h('span',{text:'Ikona ima lahko ločen prostor za podatke od brskalnika. Po dodajanju ikone se v aplikaciji prijavi z istim e-naslovom in podatki se naložijo.'})));
     else kids.push(h('p',{class:'small muted',text:'Na računalniku povezavo shrani med zaznamke (Ctrl+D ali ⌘+D).'}));
     kids.push(h('button',{class:'btn',type:'button',onclick:()=>{try{localStorage.setItem(A2KEY,'1')}catch(e){ui.a2Hide=true}ov.remove();render();toast('Odlično, naloga je opravljena.')}},'Dodala sem ikono'));
     kids.push(h('button',{class:'btn alt',type:'button',onclick:()=>ov.remove()},'Zapri'));
@@ -1368,7 +1368,7 @@ function emptyCard(){
 }
 function helpLink(){
   const g=(ST.goals&&ST.goals[0])||{};
-  const L=['Hej, rabim pomoč pri mojem cilju.','Težko mi gre, ker: '];
+  const L=['Hej, potrebujem pomoč pri mojem cilju.','Težko mi gre, ker: '];
   if(g.cilj||g.min){L.push('');if(g.cilj)L.push('Moj cilj: '+g.cilj);if(g.min)L.push('Minimalna različica: '+g.min)}
   return 'https://wa.me/?text='+encodeURIComponent(L.join('\n'));
 }
@@ -1381,10 +1381,10 @@ function showHelp(){
 const MOTIV=[
  {t:'Samo 2 minuti',x:'Začni z najmanjšim možnim korakom in po dveh minutah se odloči, ali nadaljuješ. Začetek je običajno najtežji del.',p:'Odpreš zvezek in napišeš eno vrstico. Obuješ tekaške copate. Skuhaš samo zelenjavo za prilogo.',z:'Vedenjska aktivacija: zagon pride po dejanju, ne pred njim.'},
  {t:'Če–potem načrt',x:'Določi konkreten trenutek in dejanje, da ti ni treba odločati sproti.',p:'»Ko po kosilu odložim krožnik, 5 minut pišem poročilo.« Ali: »Ko pridem domov, takoj popijem kozarec vode.«',z:'Gollwitzer: implementacijski nameni povečajo izvedbo.'},
- {t:'Razdalja od sebe',x:'Pogovori se s sabo v tretji osebi, kot bi svetovala prijateljici. Zmanjša stres in odlašanje.',p:'»[ime], zmoreš 5 minut. Samo začni.«',z:'Kross: distancirani samogovor.'},
- {t:'Odstrani oviro',x:'Pripravi vse že vnaprej, da je do začetka čim manj korakov.',p:'Zvečer pripraviš opremo, odpreš dokument, ki ga moraš pisati, ali daj sadje na pult namesto v predal.',z:'Raziskave navad: manj trenja, več izvedbe.'},
+ {t:'Razdalja od sebe',x:'Pogovori se s seboj v tretji osebi, kot bi svetovala prijateljici. Zmanjša stres in odlašanje.',p:'»[ime], zmoreš 5 minut. Samo začni.«',z:'Kross: distancirani samogovor.'},
+ {t:'Odstrani oviro',x:'Pripravi vse že vnaprej, da je do začetka čim manj korakov.',p:'Zvečer pripraviš opremo, odpreš dokument, ki ga moraš pisati, ali daš sadje na pult namesto v predal.',z:'Raziskave navad: manj trenja, več izvedbe.'},
  {t:'Pomislek in načrt',x:'Predstavljaj si, kako je, ko cilj dosežeš. Nato si predstavljaj, kaj te bo ustavilo, in pripravi odgovor.',p:'»Če bom utrujena po službi, naredim samo minimalno različico.«',z:'Oettingen: mentalno kontrastiranje (WOOP).'},
- {t:'Prijazna do sebe',x:'Če te je zgrešilo, brez obsojanja. Reci si, kaj bi rekla prijateljici. Samoprijaznost pomaga, da se hitreje vrneš.',p:'Namesto »spet mi ni uspelo« reci »tak dan je pač bil, jutri začnem z majhnim korakom«.',z:'Breines in Chen: samoprijaznost po neuspehu poveča motivacijo.'},
+ {t:'Prijazna do sebe',x:'Če ti ni uspelo, se ne obsojaj. Reci si, kaj bi rekla prijateljici. Samoprijaznost pomaga, da se hitreje vrneš.',p:'Namesto »spet mi ni uspelo« reci »tak dan je pač bil, jutri začnem z majhnim korakom«.',z:'Breines in Chen: samoprijaznost po neuspehu poveča motivacijo.'},
  {t:'Poveži z užitkom',x:'Navado združi s čim, kar imaš rada, da užitek dobiš le ob njej.',p:'Priljubljen podkast samo med sprehodom, kava samo ob pisanju, serija samo med likanjem.',z:'Milkman: temptation bundling.'},
  {t:'Zaženi se z glasbo',x:'Vklopi 2 do 3 pesmi z močnim ritmom in začni, preden se premisliš.',p:'Pred začetkom učenja, pospravljanja ali vadbe: ena pesem, ki te dvigne.',z:'Karageorghis: glasba zmanjša občutek napora.'},
  {t:'Kdo si',x:'Namesto »moram« reci »sem oseba, ki …«. Identiteta motivira bolj kot dolžnost.',p:'»Sem oseba, ki skrbi zase.« »Sem oseba, ki dokonča, kar začne.«',z:'Bryan: samopodoba kot samostalnik vpliva na vedenje.'},
@@ -1399,8 +1399,8 @@ MOTIV.push(
  {w:1,t:'Tri dobre stvari',x:'Zvečer zapiši tri stvari, ki so danes šle dobro, in zakaj. Pomaga, da opaziš, kar deluje.',p:'»Danes sem šla ven kljub dežju. Kosilo sem skuhala sama. Poklicala sem prijateljico.«',z:'Seligman idr. (2005): vaja treh dobrih stvari izboljša počutje.'},
  {w:1,t:'Najprej najtežje',x:'Težko stvar naredi prvo, ko imaš še energijo. Ostanek dneva je potem lažji.',p:'Neprijeten e-mail pošlješ zjutraj, vadbo opraviš pred službo.',z:'Praksa upravljanja časa, dokazi omejeni.'},
  {w:2,t:'Nagradi se takoj',x:'Majhna nagrada neposredno po dejanju okrepi navado bolj kot velika nagrada čez teden.',p:'Topel čaj po vadbi, kljukica v aplikaciji, minuta tišine po opravljeni nalogi.',z:'Raziskave navad: takojšnja nagrada krepi ponavljanje.'},
- {w:2,t:'Izbiram, ne moram',x:'Zamenjaj »moram« z »izbiram« ali »ne« namesto »ne smem«. Občutek izbire poveča vztrajnost.',p:'»Izbiram 5 minut raztezanja.« »Ne jem sladkega med delom.«',z:'Patrick in Hagtvedt (2012): »tega ne počnem« deluje bolje kot »tega ne morem«.'},
- {w:2,t:'Pripni na obstoječe',x:'Nov korak vežemo na nekaj, kar že delaš vsak dan. Ta stvar je opomnik.',p:'Po zobni ščetki 2 minuti raztezanja. Po jutranji kavi pregled dnevnih nalog.',z:'Lally idr. (2010): navade nastajajo ob ponavljanju v stalnem okolju.'},
+ {w:2,t:'Izbiram, ne moram',x:'Zamenjaj »moram« z »izbiram« in »ne smem« z »ne«. Občutek izbire poveča vztrajnost.',p:'»Izbiram 5 minut raztezanja.« »Ne jem sladkega med delom.«',z:'Patrick in Hagtvedt (2012): »tega ne počnem« deluje bolje kot »tega ne morem«.'},
+ {w:2,t:'Pripni na obstoječe',x:'Nov korak veži na nekaj, kar že delaš vsak dan. Ta stvar je opomnik.',p:'Po zobni ščetki 2 minuti raztezanja. Po jutranji kavi pregled dnevnih nalog.',z:'Lally idr. (2010): navade nastajajo ob ponavljanju v stalnem okolju.'},
  {w:2,t:'Nov začetek',x:'Ponedeljek, začetek meseca ali rojstni dan so naravni trenutki za nov zagon. Izkoristi jih.',p:'»Od ponedeljka začnem znova z minimalno različico.«',z:'Dai, Milkman in Riis (2014): učinek svežega začetka.'},
  {w:3,t:'Minuta dihanja',x:'Počasno dihanje (daljši izdih) umiri telo in glavo, preden začneš.',p:'4 sekunde vdih, 6 sekund izdih, 6 ponovitev. Nato prvi korak.',z:'Zaccaro idr. (2018): počasno dihanje pomirja telo in zmanjša stres.'},
  {w:3,t:'Zakaj je tebi to pomembno',x:'Spomni se osebnega razloga, ne tistega, ki ga pričakujejo drugi. Notranji razlog drži dlje.',p:'»Hočem več energije za otroke.« »Hočem se počutiti močno.« »Hočem mir v glavi.«',z:'Sheldon in Elliot (1999): cilji, ki so skladni z vrednotami, se bolj izpolnijo.'},
@@ -1486,7 +1486,7 @@ function maybeWeekMiss(today){
       w?h('div',{class:'todo'},h('b',{text:'Spomni se, zakaj si začela'}),w):null,
       g.min?h('p',{class:'small'},h('b',{text:'Ta teden začni z minimalno različico: '}),g.min):h('p',{class:'small',text:'Ta teden začni z minimalno različico cilja.'}),
       h('button',{class:'btn',type:'button',onclick:()=>ov.remove()},'Začnem znova'),
-      h('button',{class:'btn alt',type:'button',onclick:()=>{ov.remove();showMotivation()}},'Rabim motivacijo'),
+      h('button',{class:'btn alt',type:'button',onclick:()=>{ov.remove();showMotivation()}},'Potrebujem motivacijo'),
       h('button',{class:'btn alt',type:'button',onclick:()=>{ov.remove();showHelp()}},'Napiši skupini')));
   }catch(e){}
 }
@@ -1497,7 +1497,7 @@ function showMotivation(){
   if(st.n>=MOTIV_CAP){
     const ov=popOverlay(h('div',{class:'pop-in'},h('span',{class:'label',text:'Hitra motivacija'}),whyBox(),h('h2',{text:'Za danes je dovolj idej'}),
       h('p',{text:'Izberi eno, ki ti je bila všeč, in jo preizkusi. Več idej ne pomeni več motivacije. Jutri pridejo nove. Če še vedno ne gre, napiši skupini.'}),
-      h('button',{class:'btn',type:'button',onclick:showHelp},'Rabim pomoč'),
+      h('button',{class:'btn',type:'button',onclick:showHelp},'Potrebujem pomoč'),
       h('button',{class:'btn alt',type:'button',onclick:()=>ov.remove()},'Zapri')));
     return;
   }
@@ -1547,7 +1547,7 @@ const ADV=[
   {t:'Poglej tja, kamor želiš peljati. Pogled vodi telo.',z:'Pri boljših športnikih je značilen miren, stabilen pogled pred gibom (Vickers, »quiet eye«).'},
   {t:'Pred zahtevnim elementom si ga predstavljaj, nato ga res izvedi.',z:'Mentalna vadba skupaj z dejansko vadbo izboljša izvedbo (Driskell in sod., 1994).'}]},
  {k:'food',n:'prehrana',re:/prehran|zelenjav|sadj|\bjes|\bjem\b|obrok|\bvod|\bpij|sladkor|hran|kalor|beljakov|\bpit/i,tips:[
-  {t:'Zelenjavo ali sadje dodaj k obroku, ki ga že jješ, namesto da se česa odrekaš.',z:''},
+  {t:'Zelenjavo ali sadje dodaj k obroku, ki ga že ješ, namesto da se česa odrekaš.',z:''},
   {t:'Zelenjavo operi in postavi na vidno mesto. Manj truda pomeni več izvedbe.',z:'Navade se lažje držijo, ko je izvedba preprosta in v stalnem okolju (Wood in Neal, 2007).'},
   {t:'Za najtežji trenutek določi »če–potem«, na primer »če sem ob 17h lačna, potem pojem sadje«.',z:'Implementacijski nameni so povezani z zdravejšo prehrano (Adriaanse in sod., 2011).'},
   {t:'Spremljaj, kaj si pojedla. Že kratek zapis pomaga.',z:'Samonadzor je ena najbolje podprtih strategij pri spremembi prehrane (Burke in sod., 2011).'},
@@ -1559,7 +1559,7 @@ const ADV=[
   {t:'Zadnji kofein popij vsaj 6 ur pred spanjem.',z:'Kofein 6 ur pred spanjem zmanjša čas in kakovost spanca (Drake in sod., 2013).'},
   {t:'Če ne zaspiš v približno 20 minutah, vstani in naredi nekaj umirjenega.',z:'Pravilo vrnitve postelje k spanju je del terapije nespečnosti (Morin in sod., 2006).'}]},
  {k:'mind',n:'trenutek zase in stres',re:/meditac|dihanj|stres|\bzase|\bmir\b|hvalez|dnevnik|pozornost|mindful|sprosc|spros|pisanje|sanj/i,tips:[
-  {t:'Že 10 minut pozornosti na dan lahko pomaga pri stresu.',z:'Programi pozornosti zmerno zmanjšajo tesnobo in slabo razpoloženje (Goyal in sod., 2014).'},
+  {t:'Že 10 minut čuječnosti na dan lahko pomaga pri stresu.',z:'Programi čuječnosti zmerno zmanjšajo tesnobo in slabo razpoloženje (Goyal in sod., 2014).'},
   {t:'Pojdi na sprehod v zelenje in pusti telefon v žepu.',z:'Po sprehodu v naravi se zmanjša premlevanje (Bratman in sod., 2015).'},
   {t:'Zvečer zapiši tri stvari, ki so šle dobro.',z:'Vaja »tri dobre stvari« je izboljšala počutje za več mesecev (Seligman in sod., 2005).'},
   {t:'Počasi diham: okoli 6 vdihov na minuto, nekaj minut.',z:'Počasno dihanje pomirja avtonomni živčni sistem (Zaccaro in sod., 2018).'},
@@ -1618,8 +1618,8 @@ function viewToday(today){
   out.push(h('section',{class:'card obveza'},h('h2',{text:'Obveza skupine'}),
     h('p',{text:'Če začutiš, da ti zmanjkuje zagona, deli to s Tejo ali v skupino, še preden obupaš.'}),
     h('div',{class:'row'},
-      h('button',{class:'btn alt',type:'button',onclick:showMotivation},'Rabim motivacijo'),
-      h('button',{class:'btn',type:'button',onclick:showHelp},'Rabim pomoč'))));
+      h('button',{class:'btn alt',type:'button',onclick:showMotivation},'Potrebujem motivacijo'),
+      h('button',{class:'btn',type:'button',onclick:showHelp},'Potrebujem pomoč'))));
   if(ST.goals.length>1) out.push(goalChips(today));
   if(ST.fresh.length){
     const nb=ST.fresh.map(id=>BADGES.find(b=>b.id===id)).filter(Boolean);
@@ -1836,7 +1836,7 @@ const REP_OPEN={
 };
 const REP_TIPS=[
   ['Izberi en dan in uro za prvo izvedbo že danes.','Naredi cilj tako majhen, da ga lahko izvedeš tudi v slabem dnevu.'],
-  ['Ne dvigaj cilja prehitro. Ohrani ritem še dva tedna, nato dodaj eno majhno stopnjo.','Povežeš lahko navado z novo: za obstoječo rutino dodaj še eno majhno dejanje.','Nagradi se. Majhna, takojšnja nagrada po izvedbi navado utrdi.','Deli svojo izkušnjo z drugo članico. Pomoč drugi utrdi tvojo navado.'],
+  ['Ne dvigaj cilja prehitro. Ohrani ritem še dva tedna, nato dodaj eno majhno stopnjo.','Novo navado lahko povežeš z obstoječo rutino: za njo dodaj še eno majhno dejanje.','Nagradi se. Majhna, takojšnja nagrada po izvedbi navado utrdi.','Deli svojo izkušnjo z drugo članico. Pomoč drugi utrdi tvojo navado.'],
   ['Poglej, kateri dan se ti najpogosteje zalomi, in mu določi fiksno uro ali kraj.','Pripravi si pripomočke že dan prej, da je začetek lažji.','Zapiši si pravilo »če–potem« za najtežji dan v tednu.','En dan, ki ti gre najbolje, uporabi kot sidro za druge dneve.'],
   ['Na slabših dneh uporabi minimalno različico. Dve minuti še vedno štejeta.','Navado veži na nekaj, kar že počneš vsak dan, na primer kavo ali umivanje zob.','Za en teden zmanjšaj cilj na polovico in poglej, ali ti gre lažje.','Ugotovi, kaj te najpogosteje ustavi, in to odstrani že večer prej.'],
   ['Pomanjšaj cilj na eno stvar na dan in mi piši. Skupaj poiščeva najmanjši korak.','Izberi samo dva dneva v tednu in ju zaščiti kot termin.','Naredi cilj tako majhen, da bi se ti zdelo smešno, če ga ne izvedeš.','Prosi članico skupine, naj te v ponedeljek vpraša, kako ti gre.']
@@ -2091,7 +2091,7 @@ async function stickerBlob(type,kind,today,bg,gi){
   const fit=(t,maxW,sz,w)=>{c.font=font(w,sz);let q=String(t||'');if(c.measureText(q).width<=maxW)return q;while(q.length&&c.measureText(q+'…').width>maxW)q=q.slice(0,-1);return q.trim()+'…'};
   const gname=Gx=>areaOf(Gx.profile)||'Cilj';
   const cta=()=>{
-    const l1='Rabiš podporo pri navadah?',l2='Pridruži se nam. Skupaj je lažje.',l3='trainandride.si';
+    const l1='Potrebuješ podporo pri navadah?',l2='Pridruži se nam. Skupaj je lažje.',l3='trainandride.si';
     c.font=font(800,34);const w1=c.measureText(l1).width;c.font=font(700,36);const w2=c.measureText(l2).width;
     const w=Math.max(w1,w2)+88,hh=176,x=CX-w/2,yy=1478;
     c.fillStyle=bg?'#235641':'rgba(10,24,18,.82)';rr(x,yy,w,hh,44);c.fill();if(bg){c.lineWidth=3;c.strokeStyle='#3E8F69';c.stroke()}
@@ -2326,7 +2326,7 @@ function viewProgress(today){
       return h('div',{class:'field qrow',style:'--rc:'+rc},h('span',{class:'lb',text:label}),h('span',{class:'hint',text:hint}),el);
     };
     rvFields=[
-      rvField('w','Kaj je delovalo?','Zakaj ti je uspelo izvesti cilj? Kaj ti je pomagalo, da si ga naredil, in kaj ti je bilo lažje (ura, kraj, oseba, razpoloženje)?','var(--done)'),
+      rvField('w','Kaj je delovalo?','Zakaj ti je uspelo izvesti cilj? Kaj ti je pomagalo, da si ga naredila, in kaj ti je bilo lažje (ura, kraj, oseba, razpoloženje)?','var(--done)'),
       rvField('o','Kaj te je oviralo?','Katera ovira se je ponovila?','var(--min)'),
       rvField('c','Kaj spremenim naslednji teden?','Ena majhna sprememba v času, prostoru ali velikosti cilja.','var(--accent)'),savedEl];
   }
@@ -2459,7 +2459,7 @@ function viewGoal(today){
     const rulesOk=rulesRead();
     out.push(h('section',{class:'card'},h('h2',{text:'Tri naloge za začetek'}),
       h('div',{class:'tasks'},
-        h('div',{class:'task'+(homeOk?' ok':'')},h('span',{class:'tn',text:homeOk?'✓':'1'}),h('div',{style:'display:flex;flex-direction:column;gap:8px;align-items:flex-start'},h('b',{text:'Dodaj ikono na začetni zaslon'}),h('span',{class:'small muted',text:'Aplikacija se odpre z enim tapom.'}),homeOk?null:h('button',{class:'btn sm',type:'button',onclick:showShortcut},'Pokaži kako'))),
+        h('div',{class:'task'+(homeOk?' ok':'')},h('span',{class:'tn',text:homeOk?'✓':'1'}),h('div',{style:'display:flex;flex-direction:column;gap:8px;align-items:flex-start'},h('b',{text:'Dodaj ikono na začetni zaslon'}),h('span',{class:'small muted',text:'Aplikacija se odpre z enim tapom.'}),homeOk?null:h('button',{class:'btn sm',type:'button',onclick:showShortcut},'Pokaži, kako'))),
         h('div',{class:'task'+(rulesOk?' ok':'')},h('span',{class:'tn',text:rulesOk?'✓':'2'}),h('div',{style:'display:flex;flex-direction:column;gap:8px;align-items:flex-start'},h('b',{text:'Preberi pravila skupine'}),h('span',{class:'small muted',text:'Traja pol minute.'}),h('button',{class:'btn sm'+(rulesOk?' ghost':''),type:'button',onclick:showRules},rulesOk?'Preberi še enkrat':'Preberi pravila'))),
         h('div',{class:'task'},h('span',{class:'tn',text:'3'}),h('div',{style:'display:flex;flex-direction:column;gap:4px'},h('b',{text:'Postavi svoj cilj'}),h('span',{class:'small muted',text:'Izpolni obrazec spodaj. Obvezni so cilj, rezultat, kaj naredim, dnevi in minimalna različica.'}))))));
   }
@@ -2481,7 +2481,7 @@ function viewGoal(today){
     el.value=strip(f.identity||'');f.identity=el.value;
     el.addEventListener('input',()=>{f.identity=el.value});
     el.addEventListener('blur',()=>{el.value=strip(el.value);f.identity=el.value});
-    return h('div',{class:'field'},h('span',{class:'hint',text:'Ne gre le za to, kaj narediš, ampak za to, kdo postajaš. Vsaka izvedba je glas za to osebo. Primerno dopolni stavek: kdo želiš s to aktivnostjo postati. Npr. skrbi za svoje telo.'}),
+    return h('div',{class:'field'},h('span',{class:'hint',text:'Ne gre le za to, kaj narediš, ampak za to, kdo postajaš. Vsaka izvedba je glas za to osebo. Dopolni stavek in zapiši, kdo želiš s to aktivnostjo postati. Npr. skrbi za svoje telo.'}),
       h('div',{class:'idrow'},h('span',{class:'idpre',text:'Sem oseba, ki'}),el));
   }
   function whyField(){
@@ -2503,8 +2503,8 @@ function viewGoal(today){
       if(f._ex===ex.k){Object.assign(f,{_ex:null,area:'',cilj:'',rez:'',perWeek:0,planned:[0,2,4],kdaj:'',kje:'',kaj:'',min:'',identity:'',anchor:'',ifthen:'',reward:'',why:''});render();return}
       f._ex=ex.k;Object.assign(f,{area:AREA_OF_EX[ex.k]||'',cilj:ex.cilj,rez:ex.rez||'',perWeek:ex.perWeek,planned:ex.planned.slice(),kdaj:ex.kdaj,kje:ex.kje,kaj:ex.kaj,min:ex.min,identity:ex.identity,anchor:ex.anchor,ifthen:ex.ifthen,reward:ex.reward,why:''});render();
     }},ex.k)))));
-  form.append(sec('1','Cilj *',field('f-cilj','Cilj','Cilj je majhen korak, ki ga lahko ponoviš vsak teden, ne rezultat. Primer: »Vadim wheelie 2× na teden«, ne »Naučim se wheelie 15 m«. Rezultat zapiši v naslednje polje.',{maxlength:'200'},null,true)));
-  form.append(sec('','Rezultat, h kateremu stremim *',field('f-rez','Rezultat, h kateremu stremim','Razmisli, kaj želiš na koncu doseči. Rezultata ne moreš »opraviti« vsak teden, zato ga zapiši tukaj, cilj zgoraj pa naj bo majhen korak, ki te vanj pripelje. Npr. wheelie z eMTB vsaj 15 m.',{maxlength:'200'},null,true)));
+  form.append(sec('1','Cilj *',field('f-cilj','Cilj','Cilj je majhen korak, ki ga lahko ponoviš vsak teden, ne rezultat. Primer: »Vadim wheelie 2× na teden«, ne »Naučim se wheelie 15 m«. Končni rezultat tega cilja zapiši v spodnje polje.',{maxlength:'200'},null,true)));
+  form.append(sec('','Rezultat, h kateremu stremim *',field('f-rez','Rezultat, h kateremu stremim','Razmisli, kaj želiš na koncu doseči. Rezultata ne moreš »opraviti« vsak teden, zato ga zapiši tukaj, cilj zgoraj pa naj bo korak, ki te pripelje do končnega rezultata. Npr. wheelie z eMTB vsaj 15 m.',{maxlength:'200'},null,true)));
   form.append(sec('2','Kako ga izvajam',
     h('div',{class:'three'},
       field('f-kaj','Kaj naredim *','npr. 30 minut vaj za moč',{maxlength:'200'}),
@@ -2529,7 +2529,7 @@ function viewGoal(today){
     modeBox,f.perWeek?cntBox:dayBox));
   form.append(sec('4','Minimalna različica *',field('f-min','Minimalna različica','Če veš, da glavnega cilja ne moreš izpolniti, pomisli na manjšo različico, ki te še vedno vodi k cilju. Primer: namesto 1 ure treninga narediš 10 minut.',{maxlength:'200'},null,true)));
   const optSecs=[];
-  optSecs.push(sec('5','Pripnem na obstoječo navado',field('f-anchor','Pripnem na obstoječo navado','Če izvedbo navežeš na že obstoječo navado, je večja možnost, da bo postala avtomatska, obstoječa navada pa je sprožilec za izvedbo. Npr. po kavi, po večerji, ko pridem domov.',{maxlength:'160'},null,true)));
+  optSecs.push(sec('5','Pripnem na obstoječo navado',field('f-anchor','Pripnem na obstoječo navado','Če izvedbo navežeš na že obstoječo navado, je večja verjetnost, da bo postala avtomatska, obstoječa navada pa je sprožilec za izvedbo. Npr. po kavi, po večerji, ko pridem domov.',{maxlength:'160'},null,true)));
   optSecs.push(sec('6','Če se pojavi ovira, potem …',field('f-ifthen','Če se pojavi ovira, potem …','npr. Če dežuje, potem naredim 10 minut doma.',{maxlength:'240'},'area',true)));
   optSecs.push(sec('7','Nagrada po izvedbi',field('f-reward','Nagrada po izvedbi','npr. topel čaj, ena skladba, kratek sprehod',{maxlength:'160'},null,true)));
   optSecs.push(sec('8','Moja identiteta z navado',idField(),whyField()));
@@ -2688,7 +2688,7 @@ const SCI=[
   src:'Deci in Ryan (2000), Psychological Inquiry. Woolley in Fishbach (2017), Personality and Social Psychology Bulletin. Bryan, Walton, Rogers in Dweck (2011), PNAS. Fogg (2009), Persuasive Technology.'},
  {id:'zacetek',t:'Kako začeti in ostati',s:'Cilji, majhni koraki in pravi trenutek',
   pts:[
-   {h:'Konkreten cilj deluje bolje kot »naredi kar moreš«',x:'Dolgoletne raziskave postavljanja ciljev kažejo, da konkretni cilji dosegajo boljše rezultate od splošnih. Konkretno pomeni: kaj, kolikokrat in kdaj.',a:'»Trikrat na teden po 20 minut« je boljše od »več se bom gibala«.'},
+   {h:'Konkreten cilj deluje bolje kot »naredi, kar moreš«',x:'Dolgoletne raziskave postavljanja ciljev kažejo, da konkretni cilji dosegajo boljše rezultate od splošnih. Konkretno pomeni: kaj, kolikokrat in kdaj.',a:'»Trikrat na teden po 20 minut« je boljše od »več se bom gibala«.'},
    {h:'Začni majhno',x:'Ker se navada gradi s ponavljanjem v istem okolju, je pogostost pomembnejša od obsega. Majhno dejanje, ki ga ponavljaš, naredi več kot veliko, ki ga opustiš.',a:'Uporabi minimalno različico na slabe dneve. Dan z minimalno različico šteje.'},
    {h:'Učinek svežega začetka',x:'Ljudje pogosteje začnejo cilje po časovnih mejnikih, kot so ponedeljek, začetek meseca ali novo leto, ker občutijo, da začenjajo znova.',a:'Ponedeljek je tvoj dan za nov začetek. Zato je ponedeljkov check-in.'}],
   src:'Locke in Latham (2002), American Psychologist. Dai, Milkman in Riis (2014), Management Science.'},
@@ -2718,7 +2718,7 @@ const LAWS_MORE=[
   src:'James Clear, Atomic Habits (2018). Okvir iz knjige. Povezovanje navade s prijetnim, na primer poslušanje zvočnih knjig med vadbo, je preučeval tudi Milkman s sodelavci (2014).'},
  {pts:[
   {h:'Zakaj je to tretji zakon',x:'Vedenje, ki zahteva manj truda, se ponavlja pogosteje. Če je navada prezahtevna, jo bomo na slab dan preprosto izpustili.',a:'Vprašaj se: kaj je najmanjša različica te navade, ki bi mi jo uspelo narediti tudi na najslabši dan?'},
-  {h:'Minimalna različica',x:'Cilj ni naredi manj, ampak ostani v ritmu. Dan z minimalno različico šteje, ker ohranja navado živo.',a:'Zapiši minimalno različico v obrazcu. Uporabi jo, ko ni časa, moči ali volje.'},
+  {h:'Minimalna različica',x:'Cilj ni »naredi manj«, ampak »ostani v ritmu«. Dan z minimalno različico šteje, ker ohranja navado živo.',a:'Zapiši minimalno različico v obrazcu. Uporabi jo, ko ni časa, moči ali volje.'},
   {h:'Odstrani ovire',x:'Vsak korak med tabo in dejanjem je trenje. Manj korakov pomeni lažji začetek.',a:'Zmanjšaj število korakov: pripravljena oprema, bližnji kraj, vnaprej izbran čas.'}],
   src:'James Clear, Atomic Habits (2018). Okvir iz knjige. Spoznanje, da pogostost šteje več kot obseg, potrjujejo tudi raziskave o oblikovanju navad (Lally idr., 2010).'},
  {pts:[
@@ -2758,7 +2758,7 @@ function showRulesPop(){
       step(2,'Dodatni cilji.','Ko ti prvi cilj uspeva vsaj 70 % načrtovanih dni, se po 28 dneh odprejo še do 2 dodatna cilja.'),
       step(3,'Pokaži se.','Prva dva tedna je cilj samo pokazati se, ne doseči rezultata.'),
       step(4,'Enkrat zgrešiš, ni panike.','Dvakrat zapored ne: takrat narediš vsaj minimalno različico ali se oglasiš v WhatsApp skupini.'),
-      step(5,'Piši že prej.','Če čutiš, da zmanjkuje motivacije in zagona, to napiši, še preden zgrešiš. Skupina ali Teja pomaga poiskati najmanjši možni korak.'),
+      step(5,'Piši že prej.','Če čutiš, da ti zmanjkuje motivacije in zagona, to napiši, še preden zgrešiš. Skupina ali Teja pomaga poiskati najmanjši možni korak.'),
       step(6,'Počitek.','Bolezen, potovanje ali utrujenost označiš kot počitek.'),
       step(7,'Podpiramo, ne sodimo.','')),
     h('h3',{text:'Kako uporabljam aplikacijo'}),
@@ -2766,7 +2766,7 @@ function showRulesPop(){
       step(1,'Zapiši cilj.','V razdelku Moj cilj vpiši cilj, minimalno različico in dneve. Ostalo je neobvezno.'),
       step(2,'Označi dan.','Označi dneve, ko imaš cilj v načrtu ali ko ga narediš. Pri »dan izberem sproti« vneseš, ko ga izvedeš. Traja deset sekund.'),
       step(3,'Ponedeljek.','V razdelku Napredek odgovori na tri vprašanja in pošlji check-in.'),
-      step(4,sb?'Prijava z emailom.':'Varnostna koda.',sb?'Z istim emailom odpreš svoje podatke tudi na drugem telefonu.':'Shrani jo, da ne izgubiš podatkov ob menjavi telefona.')));
+      step(4,sb?'Prijava z e-pošto.':'Varnostna koda.',sb?'Z istim e-naslovom odpreš svoje podatke tudi na drugem telefonu.':'Shrani jo, da ne izgubiš podatkov ob menjavi telefona.')));
 }
 function viewKnowledge(){
   const out=[];
@@ -2936,11 +2936,11 @@ function openSettings(){
       sb&&sbUser&&ntOk()?h('div',{class:'set-row'},h('span',{},h('b',{text:'Obvestila na telefonu'}),h('small',{text:'Opomnik, če 2 dni ni vnosa'})),ntBtn):(sb&&sbUser?h('div',{class:'set-row'},h('span',{},h('b',{text:'Obvestila na telefonu'}),h('small',{text:'Na iPhonu najprej dodaj ikono na začetni zaslon (Bližnjica spodaj), nato jih vklopi.'}))):null),
       row('Pravila in navodila','Pravila skupine in kako uporabljam aplikacijo',()=>{close();showRules()}),
       row('Bližnjica na začetni zaslon','Ikona odpre aplikacijo z enim tapom',showShortcut),
-      row('Zasebnost','Kje so tvoji podatki in kdo jih vidi',()=>showInfo('Zasebnost','Tvoji podatki',h('p',{text:sb?'Podatki se shranjujejo v zaščiteni bazi v EU, vezani na tvoj email, da jih odpreš tudi na drugem telefonu. Teja vidi samo tvoj cilj in tedenske check-ine, dnevnih opomb ne bere.':'Podatki ostanejo samo v tvojem brskalniku. Teja in skupina vidita samo to, kar sama pošlješ v check-inu.'}))),
+      row('Zasebnost','Kje so tvoji podatki in kdo jih vidi',()=>showInfo('Zasebnost','Tvoji podatki',h('p',{text:sb?'Podatki se shranjujejo v zaščiteni bazi v EU, vezani na tvoj e-naslov, da jih odpreš tudi na drugem telefonu. Teja vidi samo tvoj cilj in tedenske check-ine, dnevnih opomb ne bere.':'Podatki ostanejo samo v tvojem brskalniku. Teja in skupina vidita samo to, kar sama pošlješ v check-inu.'}))),
       h('div',{class:'set-sec',text:'Podatki'}),
       row('Prenesi moje podatke','Datoteka JSON s tvojimi cilji in vnosi',exportData),
       row('Začni znova','Izbriše vse cilje in vnose',()=>confirmPop('Začni znova','Izbrišem vse podatke?','Izbrisani bodo vsi cilji, vnosi in opombe na tej napravi. Tega ni mogoče razveljaviti.','Izbriši vse podatke',()=>{close();ST=emptyState();save();ui.gi=0;ui.adding=false;ui.form=null;ui.tab='cilj';render();toast('Podatki so izbrisani')},true)),
-      sb&&sbUser?row('Odjava',sbUser.email||'',()=>confirmPop('Odjava','Se želiš odjaviti?','Podatki ostanejo shranjeni v tvojem računu. Ob naslednji prijavi z istim emailom se naložijo.','Odjava',()=>sbSignOut())):null,
+      sb&&sbUser?row('Odjava',sbUser.email||'',()=>confirmPop('Odjava','Se želiš odjaviti?','Podatki ostanejo shranjeni v tvojem računu. Ob naslednji prijavi z istim e-naslovom se naložijo.','Odjava',()=>sbSignOut())):null,
       row('O aplikaciji','Različica in stik',()=>showInfo('Train & Ride','O aplikaciji',h('p',{text:'Različica: '+APP_VER}),h('p',{class:'small muted',text:'Vprašanje ali težava? Piši Teji.'}),h('a',{class:'btn',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent('Hej Teja, ')},'Piši Teji na WhatsApp'))),
       h('button',{class:'btn alt',type:'button',onclick:close},'Zapri')));
   document.body.append(ov);histOverlay(ov,false);swipeClose(ov,ov.firstChild,close);drawTheme();drawRem();
@@ -3015,36 +3015,36 @@ function showLogin(){
   const step1=()=>{
     msg.textContent='';
     const code=h('input',{type:'text',autocomplete:'off',autocapitalize:'characters',spellcheck:'false','aria-label':'Koda skupine',placeholder:'Koda skupine',style:'text-align:center;letter-spacing:.08em'});
-    const em=h('input',{type:'email',autocomplete:'email',inputmode:'email','aria-label':'Email',placeholder:'Tvoj email',style:'text-align:center;margin-top:10px'});
+    const em=h('input',{type:'email',autocomplete:'email',inputmode:'email','aria-label':'E-naslov',placeholder:'Tvoj e-naslov',style:'text-align:center;margin-top:10px'});
     const cb=h('input',{type:'checkbox',id:'cons',style:'width:22px;height:22px;flex:none;margin-top:2px'});
-    const go=h('button',{class:'btn',type:'button',style:'margin-top:12px;width:100%'},'Pošlji kodo na email');
+    const go=h('button',{class:'btn',type:'button',style:'margin-top:12px;width:100%'},'Pošlji kodo na e-naslov');
     go.onclick=async()=>{
       msg.textContent='';
       let ok=false;try{ok=(await sha(normCode(code.value)))===ACCESS_HASH}catch(e){}
       if(!ok){msg.textContent='Koda skupine ni pravilna. Preveri sporočilo od Teje.';return}
       email=em.value.trim().toLowerCase();
-      if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='Vpiši veljaven email.';return}
+      if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='Vpiši veljaven e-naslov.';return}
       if(!cb.checked){msg.textContent='Za nadaljevanje potrdi soglasje.';return}
       go.disabled=true;go.textContent='Pošiljam …';
       const r=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
-      go.disabled=false;go.textContent='Pošlji kodo na email';
-      if(r.error){msg.textContent=/rate|seconds|many/i.test(r.error.message)?'Prehitro. Počakaj minuto in poskusi znova.':'Pošiljanje ni uspelo. Preveri email in poskusi znova.';return}
+      go.disabled=false;go.textContent='Pošlji kodo na e-naslov';
+      if(r.error){msg.textContent=/rate|seconds|many/i.test(r.error.message)?'Prehitro. Počakaj minuto in poskusi znova.':'Pošiljanje ni uspelo. Preveri e-naslov in poskusi znova.';return}
       step2();
     };
     box.replaceChildren(h('span',{class:'label',text:'Train & Ride'}),h('h1',{text:'Level up ❄️',style:'margin:6px 0 10px'}),
-      h('p',{text:'Vpiši kodo skupine in svoj email. Na email ti pošljemo 6-mestno kodo za prijavo.'}),
+      h('p',{text:'Vpiši kodo skupine in svoj e-naslov. Na e-naslov ti pošljemo 6-mestno kodo za prijavo.'}),
       code,em,
       h('label',{style:'display:flex;gap:10px;text-align:left;margin-top:12px;font-size:14px;align-items:flex-start'},cb,h('span',{text:'Soglašam, da Teja vidi moj cilj in tedenske check-ine. Dnevnih opomb ne bere.'})),
       msg,go);
   };
   const step2=()=>{
     msg.textContent='';
-    const tok=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'8','aria-label':'Koda iz emaila',placeholder:'Koda iz emaila',style:'text-align:center;font-size:1.4rem;letter-spacing:.3em'});
+    const tok=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'8','aria-label':'Koda iz e-pošte',placeholder:'Koda iz e-pošte',style:'text-align:center;font-size:1.4rem;letter-spacing:.3em'});
     const ok=h('button',{class:'btn',type:'button',style:'margin-top:12px;width:100%'},'Potrdi');
-    const again=h('button',{class:'btn ghost',type:'button',style:'margin-top:8px;width:100%'},'Drug email');
+    const again=h('button',{class:'btn ghost',type:'button',style:'margin-top:8px;width:100%'},'Drug e-naslov');
     ok.onclick=async()=>{
       msg.textContent='';const t=tok.value.replace(/\D/g,'');
-      if(t.length<6){msg.textContent='Vpiši kodo iz emaila.';return}
+      if(t.length<6){msg.textContent='Vpiši kodo iz e-pošte.';return}
       ok.disabled=true;ok.textContent='Preverjam …';
       const r=await sb.auth.verifyOtp({email,token:t,type:'email'});
       ok.disabled=false;ok.textContent='Potrdi';
@@ -3053,8 +3053,8 @@ function showLogin(){
     };
     again.onclick=step1;
     tok.addEventListener('keydown',e=>{if(e.key==='Enter')ok.onclick()});
-    box.replaceChildren(h('span',{class:'label',text:'Train & Ride'}),h('h1',{text:'Preveri email',style:'margin:6px 0 10px'}),
-      h('p',{text:'Poslali smo kodo na '+email+'. Poglej tudi v vsiljeno pošto.'}),tok,msg,ok,again);
+    box.replaceChildren(h('span',{class:'label',text:'Train & Ride'}),h('h1',{text:'Preveri e-pošto',style:'margin:6px 0 10px'}),
+      h('p',{text:'Poslali smo kodo na '+email+'. Poglej tudi v neželeno pošto.'}),tok,msg,ok,again);
     tok.focus();
   };
   step1();document.body.append(wrapEl);
