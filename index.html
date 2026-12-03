@@ -690,15 +690,15 @@ footer a{color:var(--muted)}
   els.forEach(function(e){io.observe(e)});
 })();
 
-/* Na računalniku odpre sporočilo v Gmailu (mailto tam pogosto ne naredi ničesar); na telefonu ostane običajen mailto. */
+/* Na računalniku e-poštne povezave odprejo sporočilo v Gmailu (mailto tam pogosto ne naredi ničesar). Povezavo zamenjam vnaprej, da je navadna povezava v novem zavihku in je brskalnik ne blokira. Na telefonu ostane mailto. */
 (function(){
   if(/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)) return;
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href^="mailto:"]'); if(!a) return;
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
     var u; try{u=new URL(a.getAttribute('href'));}catch(x){return;}
     var p=new URLSearchParams(u.search);
-    var g='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(u.pathname)+(p.get('subject')?'&su='+encodeURIComponent(p.get('subject')):'')+(p.get('body')?'&body='+encodeURIComponent(p.get('body')):'');
-    e.preventDefault(); window.open(g,'_blank','noopener');
+    a.setAttribute('data-mailto',a.getAttribute('href'));
+    a.setAttribute('href','https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(u.pathname)+(p.get('subject')?'&su='+encodeURIComponent(p.get('subject')):'')+(p.get('body')?'&body='+encodeURIComponent(p.get('body')):''));
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
   });
 })();
 </script>
