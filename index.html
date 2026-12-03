@@ -552,7 +552,7 @@ footer a{color:var(--muted)}
           <h2>Ne rabiš motivacije. Rabiš skupino.</h2>
           <p>Zimska accountability skupina za vse, ki želijo čez zimo zgraditi eno navado, ki ostane: trening, mobilnost, prehrana ali karkoli drugega. S podporo skupine, tedenskimi check-ini in aplikacijo, ki ti pomaga ostati na poti.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="mailto:teja@trainandride.si?subject=Zanima%20me%20skupina%20Level%20up">Želim se pridružiti</a>
+            <a class="btn btn-primary" href="mailto:teja@trainandride.si?subject=Zanima%20me%20skupina%20Level%20up&amp;body=Pozdravljena%2C%0D%0A%0D%0Arada%20bi%20se%20pridru%C5%BEila%20zimski%20skupini%20Level%20up.%0D%0A%0D%0AIme%20in%20priimek%3A%20">Želim se pridružiti</a>
             <a class="btn btn-ghost" href="app/">Za člane: odpri aplikacijo</a>
           </div>
         </div>
@@ -671,6 +671,18 @@ footer a{color:var(--muted)}
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
+})();
+
+/* Na računalniku odpre sporočilo v Gmailu (mailto tam pogosto ne naredi ničesar); na telefonu ostane običajen mailto. */
+(function(){
+  if(/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)) return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="mailto:"]'); if(!a) return;
+    var u; try{u=new URL(a.getAttribute('href'));}catch(x){return;}
+    var p=new URLSearchParams(u.search);
+    var g='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(u.pathname)+(p.get('subject')?'&su='+encodeURIComponent(p.get('subject')):'')+(p.get('body')?'&body='+encodeURIComponent(p.get('body')):'');
+    e.preventDefault(); window.open(g,'_blank','noopener');
+  });
 })();
 </script>
 </body>
