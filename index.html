@@ -233,6 +233,27 @@ button.btn-ghost{background:transparent}
 .sheet-x:hover{background:rgba(244,241,232,.12)}
 @media (max-width:560px){.sheet-grid{grid-template-columns:1fr}}
 
+/* Galerija: na kolesu */
+.rd-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:28px}
+.rd-h h2{font-size:clamp(32px,4.6vw,52px);margin:12px 0 0}
+.rd-h p{margin:0;color:var(--muted);max-width:34ch;font-size:16px}
+.rd{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.g-item{position:relative;display:block;padding:0;border:0;border-radius:var(--radius);overflow:hidden;background:var(--surface);cursor:zoom-in;color:inherit;font:inherit;text-align:left;grid-column:span 2;aspect-ratio:4/5}
+.g-item.w{grid-column:span 3;aspect-ratio:3/2}
+.g-item img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);display:block;transition:transform .5s ease}
+.g-item:hover img{transform:scale(1.04)}
+.g-item:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.g-item .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(6,14,10,.78));font-family:var(--font-head);font-stretch:80%;font-weight:900;text-transform:uppercase;font-size:19px;letter-spacing:.01em;color:var(--fg)}
+@media (max-width:860px){
+ .rd{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+ .rd::-webkit-scrollbar{display:none}
+ .g-item,.g-item.w{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:center}
+}
+.lb{width:auto;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;background:transparent;color:var(--fg);overflow:visible}
+.lb::backdrop{background:rgba(6,14,10,.88)}
+.lb img{display:block;max-width:calc(100vw - 24px);max-height:calc(100dvh - 90px);width:auto;height:auto;border-radius:16px;margin:0 auto}
+.lb .lb-cap{margin-top:12px;text-align:center;font-weight:600;color:var(--muted);font-size:15px}
+.lb .sheet-x{top:10px;right:10px;background:rgba(6,14,10,.6)}
 /* Level up */
 .lvl{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#1D4A34 0%,#0F2A1D 100%);border:1px solid rgba(95,211,154,.3);padding:clamp(32px,6vw,64px);display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
 .lvl h2{font-size:clamp(40px,6vw,76px);margin:14px 0 18px}
@@ -461,6 +482,25 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
+  <section id="na-kolesu" style="padding-top:0">
+    <div class="wrap">
+      <div class="rd-h reveal">
+        <div>
+          <span class="eyebrow">Na kolesu</span>
+          <h2>Kar učim, tudi vozim</h2>
+        </div>
+        <p>Tekme, skoki in tehnični spusti. Tako izgleda moja vožnja.</p>
+      </div>
+      <div class="rd">
+        <button type="button" class="g-item w reveal" style="--op:32% 50%" data-full="img/gal-1-1600.jpg" data-cap="Tekma" aria-label="Povečaj fotografijo: Tekma"><img src="img/gal-1-800.jpg" alt="Teja Cerar na tekmi, vozi po označeni progi" width="900" height="600" loading="lazy"><span class="cap">Tekma</span></button>
+        <button type="button" class="g-item w reveal" style="--op:56% 40%" data-full="img/gal-2-1600.jpg" data-cap="Skok" aria-label="Povečaj fotografijo: Skok"><img src="img/gal-2-800.jpg" alt="Teja v zraku med skokom čez leseno oviro v gozdu" width="900" height="600" loading="lazy"><span class="cap">Skok</span></button>
+        <button type="button" class="g-item reveal" style="--op:38% 42%" data-full="img/gal-3-1600.jpg" data-cap="Strm spust" aria-label="Povečaj fotografijo: Strm spust"><img src="img/gal-3-800.jpg" alt="Teja se spušča po strmem kamnitem odseku" width="900" height="888" loading="lazy"><span class="cap">Strm spust</span></button>
+        <button type="button" class="g-item reveal" style="--op:50% 38%" data-full="img/gal-4-1600.jpg" data-cap="Zavoj" aria-label="Povečaj fotografijo: Zavoj"><img src="img/gal-4-800.jpg" alt="Teja v zavoju na tehnični poti v gozdu" width="600" height="900" loading="lazy"><span class="cap">Zavoj</span></button>
+        <button type="button" class="g-item reveal" style="--op:50% 30%" data-full="img/gal-5-1600.jpg" data-cap="Na trailu" aria-label="Povečaj fotografijo: Na trailu"><img src="img/gal-5-800.jpg" alt="Teja vozi po gozdni poti, pogled naprej" width="600" height="900" loading="lazy"><span class="cap">Na trailu</span></button>
+      </div>
+    </div>
+  </section>
+
   <section style="padding-top:0">
     <div class="wrap value">
       <div class="reveal">
@@ -633,6 +673,12 @@ footer a{color:var(--muted)}
   <a class="btn btn-primary" href="mailto:teja@trainandride.si?subject=Zanima%20me%20MTB%20trening"><svg aria-hidden="true"><use href="#i-mail"/></svg>Piši mi na e-pošto</a>
 </dialog>
 
+<dialog class="lb" id="lb-dlg" aria-label="Povečana fotografija">
+  <button type="button" class="sheet-x" aria-label="Zapri" data-close>×</button>
+  <img id="lb-img" alt="">
+  <div class="lb-cap" id="lb-cap"></div>
+</dialog>
+
 <dialog class="sheet vid" id="lvl-dlg" aria-label="Level up: kratka predstavitev">
   <button type="button" class="sheet-x" aria-label="Zapri" data-close>×</button>
   <div class="vframe" id="lvl-frame"></div>
@@ -691,6 +737,20 @@ footer a{color:var(--muted)}
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
+})();
+
+/* Galerija: povečava fotografije */
+(function(){
+  var d=document.getElementById('lb-dlg'),im=document.getElementById('lb-img'),c=document.getElementById('lb-cap');
+  if(!d)return;
+  document.querySelectorAll('.g-item').forEach(function(b){
+    b.addEventListener('click',function(){
+      im.src=b.getAttribute('data-full');im.alt=b.querySelector('img').alt;c.textContent=b.getAttribute('data-cap')||'';
+      d.showModal();
+    });
+  });
+  d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close')||e.target===im)d.close()});
+  d.addEventListener('close',function(){im.removeAttribute('src')});
 })();
 
 /* Na računalniku e-poštne povezave odprejo sporočilo v Gmailu (mailto tam pogosto ne naredi ničesar). Povezavo zamenjam vnaprej, da je navadna povezava v novem zavihku in je brskalnik ne blokira. Na telefonu ostane mailto. */
